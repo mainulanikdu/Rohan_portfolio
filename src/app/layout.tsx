@@ -30,6 +30,11 @@ const instrumentSans = Instrument_Sans({
   display: "swap",
 });
 
+const SITE_URL = "https://mainulanik.vercel.app";
+const SITE_TITLE = "Mainul Islam Anik — Key Account Strategist";
+const SITE_DESCRIPTION =
+  "Key Account Manager & B2B Tech Strategist in Dhaka. Building enduring client partnerships and predictable revenue growth.";
+
 export const viewport: Viewport = {
   themeColor: "#0B0F19",
   width: "device-width",
@@ -38,9 +43,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mainulislamanik.vercel.app"),
-  title: portfolioData.identity.metaTitle,
-  description: portfolioData.identity.metaDescription,
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   authors: [{ name: portfolioData.identity.fullName }],
   keywords: [
     "Mainul Islam Anik",
@@ -54,17 +59,17 @@ export const metadata: Metadata = {
     "IT & Tech Services",
   ],
   openGraph: {
-    title: portfolioData.identity.metaTitle,
-    description: portfolioData.identity.metaDescription,
-    url: "https://mainulislamanik.vercel.app",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
     siteName: "Mainul Islam Anik",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: portfolioData.identity.metaTitle,
-    description: portfolioData.identity.metaDescription,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,
