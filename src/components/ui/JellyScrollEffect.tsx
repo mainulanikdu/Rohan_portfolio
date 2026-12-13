@@ -16,8 +16,6 @@ export function JellyScrollEffect() {
 
     registerGsapPlugins();
 
-    const proxy = { skew: 0 };
-    const clamp = gsap.utils.clamp(-5, 5);
     const targets = gsap.utils.toArray<HTMLElement>(
       "#main-content > section, footer#contact"
     );
@@ -25,19 +23,34 @@ export function JellyScrollEffect() {
     if (!targets.length) return;
 
     gsap.set(targets, { transformOrigin: "center center", force3D: true });
-    const skewSetter = gsap.quickSetter(targets, "skewY", "deg");
+
+    const setScaleY = gsap.quickSetter(targets, "scaleY");
+    const setY = gsap.quickSetter(targets, "y", "px");
+
+    const proxy = { stretch: 0, y: 0 };
+    const clampStretch = gsap.utils.clamp(0, 0.048);
+    const clampY = gsap.utils.clamp(-20, 20);
 
     const trigger = ScrollTrigger.create({
       onUpdate: (self) => {
-        const skew = clamp(self.getVelocity() / -140);
-        if (Math.abs(skew) > Math.abs(proxy.skew)) {
-          proxy.skew = skew;
+        const velocity = self.getVelocity();
+        const targetStretch = clampStretch(Math.abs(velocity) / 36000);
+        const targetY = clampY(velocity / 120);
+
+        if (targetStretch > 0.004 && targetStretch > Math.abs(proxy.stretch)) {
+          proxy.stretch = targetStretch;
+          proxy.y = targetY;
+
           gsap.to(proxy, {
-            skew: 0,
-            duration: 0.8,
-            ease: "power3.out",
+            stretch: 0,
+            y: 0,
+            duration: 0.95,
+            ease: "elastic.out(0.9, 0.55)",
             overwrite: true,
-            onUpdate: () => skewSetter(proxy.skew),
+            onUpdate: () => {
+              setScaleY(1 + proxy.stretch);
+              setY(proxy.y);
+            },
           });
         }
       },
@@ -45,7 +58,8 @@ export function JellyScrollEffect() {
 
     return () => {
       trigger.kill();
-      gsap.set(targets, { clearProps: "skewY,transformOrigin" });
+      gsap.killTweensOf(proxy);
+      gsap.set(targets, { clearProps: "scaleY,y,transformOrigin" });
     };
   }, []);
 
