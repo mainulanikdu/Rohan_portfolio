@@ -19,7 +19,6 @@ export function Navbar() {
   const [drawerMounted, setDrawerMounted] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
 
-  const progressRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
   const drawerRootRef = useRef<HTMLDivElement | null>(null);
   const backdropRef = useRef<HTMLButtonElement | null>(null);
@@ -29,21 +28,6 @@ export function Navbar() {
   useGSAP(
     () => {
       registerGsapPlugins();
-
-      if (progressRef.current) {
-        gsap.set(progressRef.current, { scaleX: 0, transformOrigin: "left" });
-        ScrollTrigger.create({
-          trigger: document.documentElement,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.15,
-          onUpdate: (self) => {
-            if (progressRef.current) {
-              gsap.set(progressRef.current, { scaleX: self.progress });
-            }
-          },
-        });
-      }
 
       const sectionTriggers = portfolioData.navigation
         .map((item) => {
@@ -400,17 +384,6 @@ export function Navbar() {
             />
           </span>
         </button>
-      </div>
-
-      {/* GSAP Scroll Progress Rail */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-transparent"
-      >
-        <div
-          ref={progressRef}
-          className="h-full w-full bg-[#3B82F6] will-change-transform"
-        />
       </div>
 
       {drawerMounted &&
