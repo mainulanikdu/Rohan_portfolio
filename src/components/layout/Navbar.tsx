@@ -16,9 +16,15 @@ export function Navbar() {
   const { scrollTo } = useSmoothScroll();
   const [activeId, setActiveId] = useState<string>("overview");
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const [drawerMounted, setDrawerMounted] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
+
   const progressRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
+  const drawerRootRef = useRef<HTMLDivElement | null>(null);
+  const backdropRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const drawerTlRef = useRef<gsap.core.Timeline | null>(null);
 
   useGSAP(
     () => {
@@ -59,6 +65,181 @@ export function Navbar() {
     },
     { scope: headerRef }
   );
+
+  // Mount portal immediately when opening
+  useEffect(() => {
+    if (menuOpen) {
+      setDrawerMounted(true);
+    }
+  }, [menuOpen]);
+
+  // 3D Architectural Door-Swing Open & Close Animation
+  useEffect(() => {
+    if (!drawerMounted) return;
+
+    const rootEl = drawerRootRef.current;
+    const panelEl = panelRef.current;
+    const backdropEl = backdropRef.current;
+    if (!rootEl || !panelEl) return;
+
+    drawerTlRef.current?.kill();
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const navItems = rootEl.querySelectorAll<HTMLElement>("[data-drawer-item]");
+    const ctaItems = rootEl.querySelectorAll<HTMLElement>("[data-drawer-cta]");
+
+    if (prefersReducedMotion) {
+      if (menuOpen) {
+        gsap.set(panelEl, {
+          xPercent: 0,
+          rotationY: 0,
+          scale: 1,
+          opacity: 1,
+        });
+        if (backdropEl) gsap.set(backdropEl, { opacity: 1 });
+        gsap.set([navItems, ctaItems], { opacity: 1, x: 0, y: 0, rotationY: 0 });
+      } else {
+        setDrawerMounted(false);
+      }
+      return;
+    }
+
+    if (menuOpen) {
+      const tl = gsap.timeline({ defaults: { force3D: true } });
+
+      if (backdropEl) {
+        tl.fromTo(
+          backdropEl,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.42, ease: "power2.out" },
+          0
+        );
+      }
+
+      tl.fromTo(
+        panelEl,
+        {
+          xPercent: 100,
+          rotationY: -32,
+          scale: 0.96,
+          opacity: 0.25,
+          transformOrigin: "right center",
+        },
+        {
+          xPercent: 0,
+          rotationY: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.62,
+          ease: "power4.out",
+        },
+        0
+      );
+
+      if (navItems.length) {
+        tl.fromTo(
+          navItems,
+          {
+            x: 26,
+            rotationY: -14,
+            opacity: 0,
+            transformOrigin: "right center",
+          },
+          {
+            x: 0,
+            rotationY: 0,
+            opacity: 1,
+            duration: 0.46,
+            stagger: 0.04,
+            ease: "power3.out",
+          },
+          0.14
+        );
+      }
+
+      if (ctaItems.length) {
+        tl.fromTo(
+          ctaItems,
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.38,
+            stagger: 0.06,
+            ease: "power3.out",
+          },
+          0.32
+        );
+      }
+
+      drawerTlRef.current = tl;
+    } else {
+      const tl = gsap.timeline({
+        defaults: { force3D: true },
+        onComplete: () => {
+          setDrawerMounted(false);
+        },
+      });
+
+      if (navItems.length) {
+        tl.to(
+          navItems,
+          {
+            x: 18,
+            opacity: 0,
+            duration: 0.22,
+            stagger: { each: 0.02, from: "end" },
+            ease: "power2.in",
+          },
+          0
+        );
+      }
+
+      if (ctaItems.length) {
+        tl.to(
+          ctaItems,
+          {
+            y: 10,
+            opacity: 0,
+            duration: 0.2,
+            ease: "power2.in",
+          },
+          0
+        );
+      }
+
+      tl.to(
+        panelEl,
+        {
+          xPercent: 100,
+          rotationY: -28,
+          scale: 0.96,
+          opacity: 0.2,
+          transformOrigin: "right center",
+          duration: 0.42,
+          ease: "power3.inOut",
+        },
+        0.06
+      );
+
+      if (backdropEl) {
+        tl.to(
+          backdropEl,
+          { opacity: 0, duration: 0.34, ease: "power2.inOut" },
+          0.08
+        );
+      }
+
+      drawerTlRef.current = tl;
+    }
+
+    return () => {
+      drawerTlRef.current?.kill();
+    };
+  }, [menuOpen, drawerMounted]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -232,47 +413,60 @@ export function Navbar() {
         />
       </div>
 
-      {menuOpen &&
+      {drawerMounted &&
         typeof document !== "undefined" &&
         createPortal(
           <div
+            ref={drawerRootRef}
             id="mobile-nav-drawer"
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed inset-0 z-[100] flex justify-end"
+            className="fixed inset-0 z-[100] flex justify-end overflow-hidden [perspective:1400px]"
           >
             <button
+              ref={backdropRef}
               type="button"
               aria-label="Close menu"
               onClick={() => setMenuOpen(false)}
-              className="absolute inset-0 hidden bg-[#050812]/70 backdrop-blur-sm sm:block"
+              className="absolute inset-0 hidden bg-[#050812]/72 backdrop-blur-sm sm:block"
             />
-            <div className="relative flex h-full w-full flex-col overflow-y-auto bg-[#0B0F19] sm:max-w-[460px] sm:border-l sm:border-[#1E293B]">
+            <div
+              ref={panelRef}
+              className="relative flex h-full w-full flex-col overflow-y-auto bg-[#0B0F19] shadow-[-24px_0_60px_rgba(3,7,18,0.75)] will-change-transform sm:max-w-[460px] sm:border-l sm:border-[#1E293B]"
+              style={{ transformStyle: "preserve-3d" }}
+            >
               <div className="flex h-[64px] shrink-0 items-center justify-between border-b border-[#1E293B] px-5 sm:px-8">
                 <span className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8] uppercase">
-                  Personal Portfolio <span className="text-[#60A5FA]">✦ {portfolioData.identity.established}</span>
+                  Personal Portfolio{" "}
+                  <span className="text-[#60A5FA]">
+                    ✦ {portfolioData.identity.established}
+                  </span>
                 </span>
                 <button
                   type="button"
                   id="menu-close"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex h-9 items-center gap-2 border border-[#1E293B] bg-[#111827] px-3 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase hover:border-[#3B82F6]/60"
+                  className="inline-flex h-9 items-center gap-2 border border-[#1E293B] bg-[#111827] px-3 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60"
                 >
                   <span>Close</span>
                   <X className="h-3.5 w-3.5 text-[#60A5FA]" aria-hidden="true" />
                 </button>
               </div>
 
-              <nav aria-label="Site sections" className="flex-1 px-5 py-4 sm:px-8">
+              <nav
+                aria-label="Site sections"
+                className="flex-1 px-5 py-4 [perspective:900px] sm:px-8"
+              >
                 {portfolioData.navigation.map((item) => {
                   const isActive = activeId === item.id;
                   return (
                     <a
                       key={item.id}
                       href={item.href}
+                      data-drawer-item
                       onClick={(e) => handleNavClick(e, item.href)}
-                      className="group flex items-baseline justify-between border-b border-[#1E293B] py-3.5"
+                      className="group flex items-baseline justify-between border-b border-[#1E293B] py-3.5 will-change-transform"
                     >
                       <span className="flex items-baseline gap-4">
                         <span className="text-[11px] font-medium tracking-[0.12em] text-[#64748B]">
@@ -286,7 +480,10 @@ export function Navbar() {
                           {item.label}
                         </span>
                       </span>
-                      <ArrowUpRight className="h-4 w-4 text-[#3B82F6]" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-4 w-4 text-[#3B82F6] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
                     </a>
                   );
                 })}
@@ -294,17 +491,19 @@ export function Navbar() {
 
               <div className="grid grid-cols-1 gap-2.5 px-5 pb-6 sm:px-8">
                 <a
+                  data-drawer-cta
                   href={portfolioData.identity.resumeUrl}
                   download={portfolioData.identity.resumeFilename}
-                  className="flex min-h-[44px] items-center justify-center gap-2 border border-[#1E293B] bg-[#111827] px-4 text-[11px] font-semibold tracking-[0.14em] text-[#F8FAFC] uppercase"
+                  className="flex min-h-[44px] items-center justify-center gap-2 border border-[#1E293B] bg-[#111827] px-4 text-[11px] font-semibold tracking-[0.14em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60"
                 >
                   <Download className="h-3.5 w-3.5 text-[#60A5FA]" />
                   <span>Download Resume PDF</span>
                 </a>
                 <button
+                  data-drawer-cta
                   type="button"
                   onClick={handleCopyEmail}
-                  className="flex min-h-[44px] items-center justify-center gap-2 bg-[#3B82F6] px-4 text-[11px] font-semibold tracking-[0.14em] text-white uppercase hover:bg-[#60A5FA]"
+                  className="flex min-h-[44px] items-center justify-center gap-2 bg-[#3B82F6] px-4 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#60A5FA]"
                 >
                   {copiedEmail ? (
                     <>
