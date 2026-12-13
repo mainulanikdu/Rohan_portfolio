@@ -1,7 +1,11 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Mainul Islam Anik — Sales Executive & Key Account Manager";
-export const size = { width: 1200, height: 630 };
+export const runtime = "edge";
+export const alt = "Mainul Islam Anik — Key Account Strategist";
+export const size = {
+  width: 1200,
+  height: 630,
+};
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
@@ -14,37 +18,37 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 64px",
+          padding: "56px 68px",
           backgroundColor: "#0B0F19",
           backgroundImage:
-            "radial-gradient(circle at 75% 40%, rgba(59,130,246,0.28) 0%, rgba(11,15,25,0) 60%)",
-          border: "1px solid #1E293B",
-          color: "#F3DEC4",
+            "radial-gradient(circle at 82% 24%, rgba(59,130,246,0.28) 0%, rgba(11,15,25,0) 56%)",
+          color: "#EDE3D2",
           fontFamily: "sans-serif",
+          border: "1px solid #1E293B",
         }}
       >
+        {/* Top Bar */}
         <div
           style={{
             display: "flex",
-            alignItems: "center",
             justifyContent: "space-between",
-            borderBottom: "1px solid #1E293B",
-            paddingBottom: "24px",
+            alignItems: "center",
+            width: "100%",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
             <div
               style={{
-                width: "44px",
-                height: "44px",
+                width: "46px",
+                height: "46px",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 backgroundColor: "#111827",
-                border: "1.5px solid #3B82F6",
+                border: "1px solid #3B82F6",
+                color: "#F8FAFC",
                 fontSize: "20px",
-                fontWeight: 800,
-                color: "#F3DEC4",
+                fontWeight: 900,
               }}
             >
               MA
@@ -54,66 +58,91 @@ export default function OpenGraphImage() {
                 fontSize: "16px",
                 fontWeight: 700,
                 letterSpacing: "0.22em",
-                color: "#94A3B8",
-                textTransform: "uppercase",
+                color: "#F8FAFC",
               }}
             >
               MAINUL ISLAM ANIK
             </span>
           </div>
-          <span
-            style={{
-              fontSize: "14px",
-              fontWeight: 600,
-              letterSpacing: "0.22em",
-              color: "#60A5FA",
-              textTransform: "uppercase",
-            }}
-          >
-            DHAKA · EST. 2026
-          </span>
-        </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-          <span
-            style={{
-              fontSize: "20px",
-              fontWeight: 700,
-              letterSpacing: "0.24em",
-              color: "#93B4E8",
-              textTransform: "uppercase",
-            }}
-          >
-            KEY ACCOUNT STRATEGIST
-          </span>
           <div
             style={{
-              fontSize: "78px",
-              fontWeight: 900,
-              lineHeight: 0.94,
-              letterSpacing: "-0.02em",
-              color: "#F3DEC4",
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+              padding: "8px 16px",
+              backgroundColor: "#111827",
+              border: "1px solid #1E293B",
+              fontSize: "14px",
+              fontWeight: 600,
+              letterSpacing: "0.14em",
+              color: "#8BB8FF",
             }}
           >
-            Sales Executive &amp; Key Account Manager
+            <span>KEY ACCOUNT MANAGER · B2B TECH</span>
           </div>
         </div>
 
+        {/* Center Editorial Title */}
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: "1px solid #1E293B",
-            paddingTop: "22px",
-            fontSize: "16px",
-            letterSpacing: "0.14em",
-            color: "#94A3B8",
-            textTransform: "uppercase",
+            flexDirection: "column",
+            gap: "12px",
           }}
         >
-          <span>Be-Up Tech Agency (Betopia Group)</span>
-          <span style={{ color: "#60A5FA" }}>mainulislamanik.vercel.app ↗</span>
+          <span
+            style={{
+              fontSize: "26px",
+              fontWeight: 800,
+              letterSpacing: "0.24em",
+              color: "#3B82F6",
+            }}
+          >
+            KEY ACCOUNT
+          </span>
+          <span
+            style={{
+              fontSize: "118px",
+              fontWeight: 900,
+              lineHeight: 0.9,
+              letterSpacing: "-0.02em",
+              color: "#EDE3D2",
+            }}
+          >
+            STRATEGIST
+          </span>
+          <span
+            style={{
+              marginTop: "10px",
+              fontSize: "24px",
+              color: "#B8B2A6",
+              maxWidth: "820px",
+              lineHeight: 1.35,
+            }}
+          >
+            Building enduring B2B client partnerships & predictable revenue growth.
+          </span>
+        </div>
+
+        {/* Bottom Anchor */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
+            paddingTop: "24px",
+            borderTop: "1px solid #1E293B",
+            fontSize: "15px",
+            letterSpacing: "0.18em",
+            color: "#94A3B8",
+          }}
+        >
+          <span>DHAKA, BANGLADESH</span>
+          <span style={{ color: "#8BB8FF", fontWeight: 700 }}>
+            MAINULANIK.VERCEL.APP
+          </span>
         </div>
       </div>
     ),
