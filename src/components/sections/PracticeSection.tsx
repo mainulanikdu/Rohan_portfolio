@@ -1,6 +1,13 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,8 +24,20 @@ import { handleSpotlightMove } from "@/lib/spotlight";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { gsap } from "@/lib/gsap";
 
-const AUTO_FLIP_MS = 1000;
+const AUTO_FLIP_MS = 5000;
 const FLIP_DURATION_MS = 560;
+
+function subscribeReducedMotion(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export function PracticeSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -35,6 +54,12 @@ export function PracticeSection() {
   const [isInView, setIsInView] = useState<boolean>(false);
   const [selectedProject, setSelectedProject] =
     useState<PracticeShowcase | null>(null);
+
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  );
 
   const projects = portfolioData.practiceShowcases;
   const totalCount = String(projects.length).padStart(2, "0");
@@ -91,9 +116,10 @@ export function PracticeSection() {
     goToCard(nextIdx);
   }, [activeIndex, projects.length, goToCard]);
 
-  const autoFlipActive = isInView && !isPaused && !selectedProject;
+  const autoFlipActive =
+    isInView && !isPaused && !selectedProject && !prefersReducedMotion;
 
-  // Reliable Auto-Flip every 5s
+  // Reliable Auto-Flip every 5s (paused automatically on reduced motion)
   useEffect(() => {
     if (!autoFlipActive) return;
 
@@ -514,7 +540,7 @@ export function PracticeSection() {
           >
             {/* 2px Live Auto-Flip Indicator */}
             <div aria-hidden="true" className="h-[2px] w-full bg-[#1E293B]/60">
-              {isInView && !selectedProject && (
+              {isInView && !selectedProject && !prefersReducedMotion && (
                 <div
                   key={activeIndex}
                   className="h-full w-full origin-left bg-[#3B82F6]"
@@ -572,16 +598,18 @@ export function PracticeSection() {
         </div>
       </div>
 
-      {/* SPLIT-SCREEN PROJECT DOSSIER MODAL */}
-      {selectedProject && (
-        <div
-          id="project-dossier-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="dossier-modal-title"
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#050811]/85 backdrop-blur-md"
-        >
+      {/* SPLIT-SCREEN PROJECT DOSSIER MODAL (Portaled to document.body) */}
+      {selectedProject &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            id="project-dossier-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="dossier-modal-title"
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#050811]/85 backdrop-blur-md"
+          >
           <div
             ref={modalCardRef}
             onClick={(e) => e.stopPropagation()}
@@ -777,8 +805,9 @@ export function PracticeSection() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }

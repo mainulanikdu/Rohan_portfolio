@@ -336,3 +336,23 @@ p {
 [data-revealed="true"] [data-reveal-delay="5"] {
   transition-delay: 0.4s;
 }
+
+/* Respect user reduced-motion preference cleanly */
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-marquee-track {
+    animation: none;
+  }
+
+  [data-folio-rule] {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  [data-headline-line],
+  [data-reveal-item] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}

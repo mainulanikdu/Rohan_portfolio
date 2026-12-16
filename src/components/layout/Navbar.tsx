@@ -50,12 +50,28 @@ export function Navbar() {
     { scope: headerRef }
   );
 
-  // Mount portal immediately when opening
-  useEffect(() => {
-    if (menuOpen) {
-      setDrawerMounted(true);
+  const openMenu = () => {
+    setDrawerMounted(true);
+    setMenuOpen(true);
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setDrawerMounted(false);
     }
-  }, [menuOpen]);
+  };
+
+  const toggleMenu = () => {
+    if (menuOpen) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  };
 
   // 3D Architectural Door-Swing Open & Close Animation
   useEffect(() => {
@@ -85,8 +101,6 @@ export function Navbar() {
         });
         if (backdropEl) gsap.set(backdropEl, { opacity: 1 });
         gsap.set([navItems, ctaItems], { opacity: 1, x: 0, y: 0, rotationY: 0 });
-      } else {
-        setDrawerMounted(false);
       }
       return;
     }
@@ -227,7 +241,12 @@ export function Navbar() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          setDrawerMounted(false);
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -247,7 +266,7 @@ export function Navbar() {
     href: string
   ) => {
     e.preventDefault();
-    setMenuOpen(false);
+    closeMenu();
     scrollTo(href, -64);
   };
 
@@ -345,7 +364,7 @@ export function Navbar() {
           <button
             type="button"
             id="desktop-menu-toggle"
-            onClick={() => setMenuOpen((prev) => !prev)}
+            onClick={toggleMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             className="inline-flex h-9 shrink-0 items-center gap-2 border border-[#1E293B] bg-[#111827] px-3.5 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60"
@@ -362,7 +381,7 @@ export function Navbar() {
         <button
           id="mobile-menu-toggle"
           type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
+          onClick={toggleMenu}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
           className="inline-flex h-9 items-center gap-2.5 justify-self-end border border-[#1E293B] bg-[#111827] px-3.5 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60 lg:hidden"
@@ -401,7 +420,7 @@ export function Navbar() {
               ref={backdropRef}
               type="button"
               aria-label="Close menu"
-              onClick={() => setMenuOpen(false)}
+              onClick={closeMenu}
               className="absolute inset-0 hidden bg-[#050812]/72 backdrop-blur-sm sm:block"
             />
             <div
@@ -419,7 +438,7 @@ export function Navbar() {
                 <button
                   type="button"
                   id="menu-close"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   className="inline-flex h-9 items-center gap-2 border border-[#1E293B] bg-[#111827] px-3 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60"
                 >
                   <span>Close</span>
