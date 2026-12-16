@@ -356,7 +356,7 @@ export function PracticeSection() {
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
               style={{ perspective: "1600px" }}
-              className="relative mx-auto h-[465px] w-full max-w-[1100px] touch-pan-y sm:h-[420px] lg:h-[400px]"
+              className="relative mx-auto h-[555px] w-full max-w-[1100px] touch-pan-y sm:h-[420px] lg:h-[400px]"
             >
               {projects.map((project, idx) => {
                 const offset =
@@ -434,7 +434,7 @@ export function PracticeSection() {
                       transition:
                         "transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease",
                     }}
-                    className={`spotlight-surface group h-[420px] cursor-pointer overflow-hidden border bg-[#111827] sm:h-[370px] lg:h-[350px] ${
+                    className={`spotlight-surface group h-[510px] cursor-pointer overflow-hidden border bg-[#111827] sm:h-[370px] lg:h-[350px] ${
                       isFront
                         ? "border-[#1E293B] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.88)] hover:border-[#3B82F6]"
                         : "border-[#26334a] hover:border-[#3B82F6]/45"
@@ -457,15 +457,15 @@ export function PracticeSection() {
                         </span>
                       </div>
 
-                      <div className="relative z-10 grid h-[calc(100%-39px)] grid-cols-1 sm:grid-cols-12">
-                        {/* Visual preview frame (sm+) */}
-                        <div className="relative hidden flex-col justify-between overflow-hidden border-r border-[#1E293B] bg-[#0B0F19] p-4 sm:col-span-5 sm:flex">
-                          <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#1E293B] bg-[#0B0F19]">
+                      <div className="relative z-10 flex h-[calc(100%-39px)] flex-col sm:grid sm:grid-cols-12">
+                        {/* Visual preview frame (Compact banner on mobile, full column on sm+) */}
+                        <div className="relative flex h-[138px] shrink-0 flex-col justify-between overflow-hidden border-b border-[#1E293B] bg-[#0B0F19] p-2.5 sm:col-span-5 sm:h-auto sm:border-r sm:border-b-0 sm:p-4">
+                          <div className="relative h-full w-full overflow-hidden border border-[#1E293B] bg-[#0B0F19] sm:aspect-[16/10] sm:h-auto">
                             <PracticeDiagram
                               variant={project.diagramKey}
-                              className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                              isActive={isFront}
                             />
-                            <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 border border-[#1E293B] bg-[#0B0F19]/90 px-2 py-0.5 text-[9px] font-semibold tracking-[0.16em] text-[#EDE3D2] uppercase backdrop-blur-sm">
+                            <div className="absolute top-2 left-2 inline-flex items-center gap-1.5 border border-[#1E293B] bg-[#0B0F19]/90 px-2 py-0.5 text-[8.5px] font-semibold tracking-[0.15em] text-[#EDE3D2] uppercase backdrop-blur-sm sm:top-2.5 sm:left-2.5 sm:text-[9px]">
                               <span
                                 aria-hidden="true"
                                 className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]"
@@ -473,14 +473,14 @@ export function PracticeSection() {
                               <span>{project.status}</span>
                             </div>
                           </div>
-                          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-medium tracking-[0.14em] text-[#8E887E] uppercase">
+                          <div className="mt-3 hidden flex-wrap items-center justify-between gap-2 text-[10px] font-medium tracking-[0.14em] text-[#8E887E] uppercase sm:flex">
                             <span>{project.organization}</span>
                             <span>{project.timeline}</span>
                           </div>
                         </div>
 
                         {/* Dossier summary */}
-                        <div className="flex flex-col justify-between p-5 sm:col-span-7 sm:p-6">
+                        <div className="flex flex-1 flex-col justify-between p-4 sm:col-span-7 sm:p-6">
                           <div>
                             <span className="inline-block border border-[#3B82F6]/40 bg-[#3B82F6]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.15em] text-[#8BB8FF] uppercase">
                               {project.role}

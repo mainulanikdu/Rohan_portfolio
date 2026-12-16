@@ -1,217 +1,417 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
 import type { PracticeShowcase } from "@/data/portfolio";
+import { gsap } from "@/lib/gsap";
 
 interface PracticeDiagramProps {
   variant: PracticeShowcase["diagramKey"];
+  isActive?: boolean;
   className?: string;
 }
 
 export function PracticeDiagram({
   variant,
+  isActive = true,
   className = "",
 }: PracticeDiagramProps) {
-  if (variant === "key-account") {
-    return (
-      <svg
-        viewBox="0 0 480 280"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className={`h-full w-full ${className}`}
-      >
-        <rect width="480" height="280" fill="#0B0F19" />
-        {/* Subtle horizontal calibration rules */}
-        <line x1="28" y1="68" x2="452" y2="68" stroke="#1E293B" strokeDasharray="3 5" />
-        <line x1="28" y1="124" x2="452" y2="124" stroke="#1E293B" strokeDasharray="3 5" />
-        <line x1="28" y1="180" x2="452" y2="180" stroke="#1E293B" strokeDasharray="3 5" />
-        <line x1="28" y1="236" x2="452" y2="236" stroke="#1E293B" />
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
-        {/* Soft cobalt atmospheric aura */}
-        <circle cx="348" cy="96" r="108" fill="url(#ka-glow)" />
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || !isActive) return;
 
-        {/* Ascending architectural account pillars */}
-        <rect x="64" y="176" width="54" height="60" fill="#111827" stroke="#1E293B" />
-        <rect x="148" y="142" width="54" height="94" fill="#111827" stroke="#1E293B" />
-        <rect x="232" y="106" width="54" height="130" fill="#111827" stroke="#3B82F6" strokeOpacity="0.45" />
-        <rect x="316" y="64" width="66" height="172" fill="url(#ka-bar)" stroke="#3B82F6" />
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
 
-        {/* Growth trajectory vector */}
-        <path
-          d="M91 164 L175 130 L259 94 L349 52"
-          stroke="#60A5FA"
-          strokeWidth="2"
-        />
-        <circle cx="91" cy="164" r="3.5" fill="#0B0F19" stroke="#60A5FA" strokeWidth="2" />
-        <circle cx="175" cy="130" r="3.5" fill="#0B0F19" stroke="#60A5FA" strokeWidth="2" />
-        <circle cx="259" cy="94" r="4" fill="#0B0F19" stroke="#60A5FA" strokeWidth="2" />
-        <circle cx="349" cy="52" r="5.5" fill="#3B82F6" stroke="#F8FAFC" strokeWidth="1.5" />
+    const ctx = gsap.context(() => {
+      const bars = el.querySelectorAll<SVGElement>("[data-anim-bar]");
+      if (bars.length) {
+        gsap.fromTo(
+          bars,
+          { scaleY: 0.15, transformOrigin: "bottom center" },
+          {
+            scaleY: 1,
+            duration: 0.72,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+          }
+        );
+      }
 
-        {/* Micro architectural labels */}
-        <text x="64" y="255" fill="#64748B" fontSize="9" fontFamily="monospace" letterSpacing="1.6">
-          Q1 · ONBOARD
-        </text>
-        <text x="150" y="255" fill="#64748B" fontSize="9" fontFamily="monospace" letterSpacing="1.6">
-          Q2 · ALIGN
-        </text>
-        <text x="232" y="255" fill="#94A3B8" fontSize="9" fontFamily="monospace" letterSpacing="1.6">
-          Q3 · RETAIN
-        </text>
-        <text x="316" y="255" fill="#60A5FA" fontSize="9" fontFamily="monospace" letterSpacing="1.6">
-          Q4 · EXPAND
-        </text>
+      const paths = el.querySelectorAll<SVGPathElement>("[data-anim-line]");
+      paths.forEach((path) => {
+        const len = path.getTotalLength();
+        gsap.fromTo(
+          path,
+          { strokeDasharray: len, strokeDashoffset: len },
+          {
+            strokeDashoffset: 0,
+            duration: 0.9,
+            ease: "power3.out",
+            clearProps: "strokeDasharray,strokeDashoffset",
+          }
+        );
+      });
 
-        <defs>
-          <radialGradient id="ka-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(348 96) rotate(90) scale(108)">
-            <stop stopColor="#3B82F6" stopOpacity="0.28" />
-            <stop offset="1" stopColor="#0B0F19" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="ka-bar" x1="349" y1="64" x2="349" y2="236" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#3B82F6" stopOpacity="0.34" />
-            <stop offset="1" stopColor="#111827" stopOpacity="0.95" />
-          </linearGradient>
-        </defs>
-      </svg>
-    );
-  }
+      const rows = el.querySelectorAll<SVGElement>("[data-anim-row]");
+      if (rows.length) {
+        gsap.fromTo(
+          rows,
+          { x: -12, opacity: 0.25 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.07,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          }
+        );
+      }
+    }, rootRef);
 
-  if (variant === "pipeline") {
-    return (
-      <svg
-        viewBox="0 0 480 280"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className={`h-full w-full ${className}`}
-      >
-        <rect width="480" height="280" fill="#0B0F19" />
-        <circle cx="322" cy="140" r="110" fill="url(#pl-glow)" />
+    return () => ctx.revert();
+  }, [isActive, variant]);
 
-        {/* Concentric orbital convergence rings */}
-        <circle cx="322" cy="140" r="88" stroke="#1E293B" />
-        <circle cx="322" cy="140" r="58" stroke="#3B82F6" strokeOpacity="0.38" strokeDasharray="4 4" />
-        <circle cx="322" cy="140" r="28" fill="#111827" stroke="#3B82F6" strokeWidth="1.5" />
-        <circle cx="322" cy="140" r="7" fill="#60A5FA" />
-
-        {/* Incoming qualified lead streams */}
-        <path d="M44 74 C135 74, 185 122, 294 136" stroke="#334155" strokeWidth="1.5" />
-        <path d="M44 118 C140 118, 195 134, 294 140" stroke="#3B82F6" strokeOpacity="0.7" strokeWidth="1.5" />
-        <path d="M44 162 C140 162, 195 146, 294 140" stroke="#60A5FA" strokeOpacity="0.8" strokeWidth="1.5" />
-        <path d="M44 206 C135 206, 185 158, 294 144" stroke="#334155" strokeWidth="1.5" />
-
-        {/* Stage intake nodes */}
-        <rect x="40" y="64" width="66" height="20" fill="#111827" stroke="#1E293B" />
-        <rect x="40" y="108" width="76" height="20" fill="#111827" stroke="#3B82F6" strokeOpacity="0.5" />
-        <rect x="40" y="152" width="76" height="20" fill="#111827" stroke="#3B82F6" strokeOpacity="0.5" />
-        <rect x="40" y="196" width="66" height="20" fill="#111827" stroke="#1E293B" />
-
-        <text x="50" y="77" fill="#94A3B8" fontSize="8.5" fontFamily="monospace">01 LEAD</text>
-        <text x="50" y="121" fill="#F8FAFC" fontSize="8.5" fontFamily="monospace">02 QUALIFY</text>
-        <text x="50" y="165" fill="#F8FAFC" fontSize="8.5" fontFamily="monospace">03 SCOPE</text>
-        <text x="50" y="209" fill="#94A3B8" fontSize="8.5" fontFamily="monospace">04 CLOSE</text>
-
-        <text x="292" y="252" fill="#60A5FA" fontSize="9" fontFamily="monospace" letterSpacing="1.8">
-          CRM CONVERSION CORE
-        </text>
-
-        <defs>
-          <radialGradient id="pl-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(322 140) rotate(90) scale(110)">
-            <stop stopColor="#3B82F6" stopOpacity="0.3" />
-            <stop offset="1" stopColor="#0B0F19" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-      </svg>
-    );
-  }
-
-  if (variant === "product-builds") {
-    return (
-      <svg
-        viewBox="0 0 480 280"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className={`h-full w-full ${className}`}
-      >
-        <rect width="480" height="280" fill="#0B0F19" />
-        <circle cx="240" cy="130" r="118" fill="url(#pb-glow)" />
-
-        {/* Architectural browser wireframe shell */}
-        <rect x="48" y="34" width="384" height="212" fill="#111827" stroke="#1E293B" />
-        <line x1="48" y1="62" x2="432" y2="62" stroke="#1E293B" />
-        <circle cx="66" cy="48" r="3.5" fill="#3B82F6" />
-        <circle cx="80" cy="48" r="3.5" fill="#334155" />
-        <circle cx="94" cy="48" r="3.5" fill="#334155" />
-        <text x="348" y="51" fill="#64748B" fontSize="8.5" fontFamily="monospace" letterSpacing="1.2">
-          BUILD · LIVE
-        </text>
-
-        {/* Modular Swiss editorial layout blocks */}
-        <rect x="68" y="80" width="196" height="72" fill="#0B0F19" stroke="#3B82F6" strokeOpacity="0.55" />
-        <line x1="84" y1="104" x2="196" y2="104" stroke="#F8FAFC" strokeWidth="3" />
-        <line x1="84" y1="120" x2="236" y2="120" stroke="#60A5FA" strokeWidth="2" />
-        <line x1="84" y1="134" x2="174" y2="134" stroke="#475569" strokeWidth="1.5" />
-
-        <rect x="278" y="80" width="134" height="146" fill="#0B0F19" stroke="#1E293B" />
-        <circle cx="345" cy="134" r="30" fill="#111827" stroke="#3B82F6" strokeOpacity="0.6" />
-        <line x1="302" y1="186" x2="388" y2="186" stroke="#334155" strokeWidth="1.5" />
-        <line x1="316" y1="202" x2="374" y2="202" stroke="#3B82F6" strokeWidth="2" />
-
-        <rect x="68" y="166" width="92" height="60" fill="#0B0F19" stroke="#1E293B" />
-        <rect x="172" y="166" width="92" height="60" fill="#0B0F19" stroke="#1E293B" />
-        <text x="80" y="198" fill="#60A5FA" fontSize="9" fontFamily="monospace">01 SCOPE</text>
-        <text x="184" y="198" fill="#94A3B8" fontSize="9" fontFamily="monospace">02 LAUNCH</text>
-
-        <defs>
-          <radialGradient id="pb-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 130) rotate(90) scale(118)">
-            <stop stopColor="#3B82F6" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#0B0F19" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-      </svg>
-    );
-  }
-
-  // "records" — Institutional Records & Knowledge Systems
   return (
-    <svg
-      viewBox="0 0 480 280"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className={`h-full w-full ${className}`}
+    <div
+      ref={rootRef}
+      className={`group/mockup relative h-full w-full overflow-hidden bg-[#0B0F19] [perspective:900px] ${className}`}
     >
-      <rect width="480" height="280" fill="#0B0F19" />
-      <circle cx="240" cy="140" r="115" fill="url(#rc-glow)" />
+      <div
+        className="relative h-full w-full transition-transform duration-500 ease-out [@media(pointer:fine)]:group-hover/mockup:[transform:rotateX(2deg)_rotateY(-2deg)_scale(1.015)]"
+        style={{ transformStyle: "preserve-3d" }}
+      >
+        {variant === "key-account" && (
+          <>
+            <svg
+              viewBox="0 0 480 280"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="h-full w-full"
+            >
+              <rect width="480" height="280" fill="#0B0F19" />
+              {/* Subtle Swiss grid & top app chrome */}
+              <rect x="16" y="16" width="448" height="248" fill="#0E1525" stroke="#1E293B" />
+              <line x1="16" y1="44" x2="464" y2="44" stroke="#1E293B" />
+              <circle cx="32" cy="30" r="3" fill="#3B82F6" />
+              <circle cx="44" cy="30" r="3" fill="#1E293B" />
+              <circle cx="56" cy="30" r="3" fill="#1E293B" />
+              <text x="72" y="33" fill="#B8B2A6" fontSize="8.5" fontFamily="monospace" letterSpacing="1.4">
+                ACCOUNT HEALTH // PORTFOLIO LEDGER
+              </text>
+              <text x="406" y="33" fill="#8BB8FF" fontSize="8" fontFamily="monospace" letterSpacing="1.2">
+                LIVE · Q4
+              </text>
 
-      {/* Layered architectural archive strata */}
-      <rect x="64" y="48" width="352" height="40" fill="#111827" stroke="#3B82F6" strokeOpacity="0.7" />
-      <rect x="80" y="102" width="320" height="40" fill="#111827" stroke="#3B82F6" strokeOpacity="0.4" />
-      <rect x="96" y="156" width="288" height="40" fill="#111827" stroke="#1E293B" />
-      <rect x="112" y="210" width="256" height="34" fill="#111827" stroke="#1E293B" />
+              {/* Calibration rules */}
+              <line x1="34" y1="84" x2="446" y2="84" stroke="#1E293B" strokeDasharray="3 5" />
+              <line x1="34" y1="132" x2="446" y2="132" stroke="#1E293B" strokeDasharray="3 5" />
+              <line x1="34" y1="180" x2="446" y2="180" stroke="#1E293B" strokeDasharray="3 5" />
+              <line x1="34" y1="226" x2="446" y2="226" stroke="#1E293B" />
 
-      <circle cx="84" cy="68" r="3.5" fill="#60A5FA" />
-      <circle cx="100" cy="122" r="3.5" fill="#3B82F6" />
-      <circle cx="116" cy="176" r="3.5" fill="#475569" />
+              <circle cx="356" cy="108" r="105" fill="url(#ka-glow-v2)" />
 
-      <text x="102" y="72" fill="#F8FAFC" fontSize="9.5" fontFamily="monospace" letterSpacing="1.6">
-        MARC / OPAC METADATA LAYER
-      </text>
-      <text x="118" y="126" fill="#CBD5E1" fontSize="9.5" fontFamily="monospace" letterSpacing="1.6">
-        DIGITAL ARCHIVE GOVERNANCE
-      </text>
-      <text x="134" y="180" fill="#94A3B8" fontSize="9.5" fontFamily="monospace" letterSpacing="1.6">
-        AUDIT-READY CLIENT BRIEFS
-      </text>
-      <text x="134" y="231" fill="#64748B" fontSize="9" fontFamily="monospace" letterSpacing="1.6">
-        BANSDOC · UNIVERSITY OF DHAKA
-      </text>
+              {/* Animated ascending account pillars */}
+              <rect data-anim-bar x="60" y="170" width="60" height="56" fill="#0B0F19" stroke="#1E293B" />
+              <rect data-anim-bar x="148" y="138" width="60" height="88" fill="#0B0F19" stroke="#1E293B" />
+              <rect data-anim-bar x="236" y="104" width="60" height="122" fill="#111827" stroke="#3B82F6" strokeOpacity="0.55" />
+              <rect data-anim-bar x="324" y="68" width="72" height="158" fill="url(#ka-bar-v2)" stroke="#3B82F6" />
 
-      <defs>
-        <radialGradient id="rc-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 140) rotate(90) scale(115)">
-          <stop stopColor="#3B82F6" stopOpacity="0.24" />
-          <stop offset="1" stopColor="#0B0F19" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-    </svg>
+              {/* Animated trajectory curve */}
+              <path
+                data-anim-line
+                d="M90 158 C135 148, 155 132, 178 124 C215 112, 240 98, 266 88 C302 74, 330 62, 360 54"
+                stroke="#8BB8FF"
+                strokeWidth="2.2"
+              />
+              <circle cx="90" cy="158" r="3.5" fill="#0B0F19" stroke="#8BB8FF" strokeWidth="2" />
+              <circle cx="178" cy="124" r="3.5" fill="#0B0F19" stroke="#8BB8FF" strokeWidth="2" />
+              <circle cx="266" cy="88" r="4" fill="#0B0F19" stroke="#8BB8FF" strokeWidth="2" />
+              <circle cx="360" cy="54" r="5.5" fill="#3B82F6" stroke="#EDE3D2" strokeWidth="1.5" />
+
+              {/* Quarter labels */}
+              <text x="60" y="246" fill="#8E887E" fontSize="8.5" fontFamily="monospace" letterSpacing="1.4">Q1 · ONBOARD</text>
+              <text x="150" y="246" fill="#8E887E" fontSize="8.5" fontFamily="monospace" letterSpacing="1.4">Q2 · ALIGN</text>
+              <text x="238" y="246" fill="#B8B2A6" fontSize="8.5" fontFamily="monospace" letterSpacing="1.4">Q3 · RETAIN</text>
+              <text x="326" y="246" fill="#8BB8FF" fontSize="8.5" fontFamily="monospace" letterSpacing="1.4">Q4 · EXPAND</text>
+
+              <defs>
+                <radialGradient id="ka-glow-v2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(356 108) rotate(90) scale(105)">
+                  <stop stopColor="#3B82F6" stopOpacity="0.28" />
+                  <stop offset="1" stopColor="#0E1525" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="ka-bar-v2" x1="360" y1="68" x2="360" y2="226" gradientUnits="userSpaceOnUse">
+                  <stop stopColor="#3B82F6" stopOpacity="0.4" />
+                  <stop offset="1" stopColor="#0B0F19" stopOpacity="0.96" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            {/* Floating 3D Metric Chip */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 bottom-3 hidden items-center gap-2 border border-[#3B82F6]/45 bg-[#0B0F19]/92 px-2.5 py-1 text-[9px] font-mono font-bold tracking-[0.14em] text-[#EDE3D2] uppercase shadow-[0_10px_24px_-8px_rgba(0,0,0,0.9)] backdrop-blur-sm transition-transform duration-300 sm:inline-flex [@media(pointer:fine)]:group-hover/mockup:[transform:translateZ(20px)_translateY(-2px)]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
+              <span>RETENTION · 360°</span>
+            </div>
+          </>
+        )}
+
+        {variant === "pipeline" && (
+          <>
+            <svg
+              viewBox="0 0 480 280"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="h-full w-full"
+            >
+              <rect width="480" height="280" fill="#0B0F19" />
+              <rect x="16" y="16" width="448" height="248" fill="#0E1525" stroke="#1E293B" />
+              <line x1="16" y1="44" x2="464" y2="44" stroke="#1E293B" />
+              <circle cx="32" cy="30" r="3" fill="#3B82F6" />
+              <circle cx="44" cy="30" r="3" fill="#1E293B" />
+              <circle cx="56" cy="30" r="3" fill="#1E293B" />
+              <text x="72" y="33" fill="#B8B2A6" fontSize="8.5" fontFamily="monospace" letterSpacing="1.4">
+                CRM PIPELINE // DEAL STAGE BOARD
+              </text>
+              <text x="392" y="33" fill="#8BB8FF" fontSize="8" fontFamily="monospace" letterSpacing="1.2">
+                B2B · TECH
+              </text>
+
+              <circle cx="378" cy="148" r="96" fill="url(#pl-glow-v2)" />
+
+              {/* 4 Kanban Pipeline Columns */}
+              <rect x="30" y="58" width="96" height="190" fill="#0B0F19" stroke="#1E293B" />
+              <rect x="138" y="58" width="96" height="190" fill="#0B0F19" stroke="#1E293B" />
+              <rect x="246" y="58" width="96" height="190" fill="#0B0F19" stroke="#3B82F6" strokeOpacity="0.4" />
+              <rect x="354" y="58" width="96" height="190" fill="#111827" stroke="#3B82F6" strokeOpacity="0.75" />
+
+              <text x="40" y="74" fill="#8E887E" fontSize="8" fontFamily="monospace" letterSpacing="1.2">01 LEAD</text>
+              <text x="148" y="74" fill="#B8B2A6" fontSize="8" fontFamily="monospace" letterSpacing="1.2">02 QUALIFY</text>
+              <text x="256" y="74" fill="#8BB8FF" fontSize="8" fontFamily="monospace" letterSpacing="1.2">03 SCOPE</text>
+              <text x="364" y="74" fill="#EDE3D2" fontSize="8" fontFamily="monospace" letterSpacing="1.2">04 RETAIN</text>
+
+              {/* Animated Deal Cards */}
+              <g data-anim-row>
+                <rect x="38" y="88" width="80" height="34" fill="#111827" stroke="#1E293B" />
+                <line x1="46" y1="101" x2="94" y2="101" stroke="#B8B2A6" strokeWidth="2" />
+                <line x1="46" y1="112" x2="78" y2="112" stroke="#334155" strokeWidth="1.5" />
+                <rect x="38" y="130" width="80" height="34" fill="#111827" stroke="#1E293B" />
+                <line x1="46" y1="143" x2="102" y2="143" stroke="#64748B" strokeWidth="2" />
+                <line x1="46" y1="154" x2="82" y2="154" stroke="#334155" strokeWidth="1.5" />
+              </g>
+
+              <g data-anim-row>
+                <rect x="146" y="88" width="80" height="38" fill="#111827" stroke="#3B82F6" strokeOpacity="0.4" />
+                <line x1="154" y1="102" x2="208" y2="102" stroke="#EDE3D2" strokeWidth="2" />
+                <line x1="154" y1="114" x2="190" y2="114" stroke="#8BB8FF" strokeWidth="1.5" />
+                <rect x="146" y="134" width="80" height="34" fill="#111827" stroke="#1E293B" />
+                <line x1="154" y1="147" x2="198" y2="147" stroke="#B8B2A6" strokeWidth="2" />
+              </g>
+
+              <g data-anim-row>
+                <rect x="254" y="88" width="80" height="44" fill="#0E1525" stroke="#3B82F6" strokeOpacity="0.65" />
+                <line x1="262" y1="103" x2="318" y2="103" stroke="#EDE3D2" strokeWidth="2" />
+                <line x1="262" y1="115" x2="304" y2="115" stroke="#8BB8FF" strokeWidth="1.5" />
+                <rect x="262" y="122" width="44" height="3" fill="#3B82F6" />
+              </g>
+
+              <g data-anim-row>
+                <rect x="362" y="88" width="80" height="54" fill="#0B0F19" stroke="#3B82F6" />
+                <circle cx="374" cy="103" r="3" fill="#3B82F6" />
+                <line x1="383" y1="103" x2="430" y2="103" stroke="#F3DEC4" strokeWidth="2" />
+                <line x1="370" y1="118" x2="424" y2="118" stroke="#8BB8FF" strokeWidth="1.5" />
+                <rect x="370" y="128" width="60" height="4" fill="#3B82F6" />
+              </g>
+
+              {/* Animated Deal Conversion Flow Spline */}
+              <path
+                data-anim-line
+                d="M78 198 C142 198, 165 186, 186 184 C232 178, 260 170, 294 166 C340 160, 368 158, 402 156"
+                stroke="#3B82F6"
+                strokeWidth="2"
+              />
+              <circle cx="402" cy="156" r="4.5" fill="#3B82F6" stroke="#EDE3D2" strokeWidth="1.5" />
+
+              <defs>
+                <radialGradient id="pl-glow-v2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(378 148) rotate(90) scale(96)">
+                  <stop stopColor="#3B82F6" stopOpacity="0.28" />
+                  <stop offset="1" stopColor="#0E1525" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+            </svg>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 bottom-3 hidden items-center gap-2 border border-[#3B82F6]/45 bg-[#0B0F19]/92 px-2.5 py-1 text-[9px] font-mono font-bold tracking-[0.14em] text-[#EDE3D2] uppercase shadow-[0_10px_24px_-8px_rgba(0,0,0,0.9)] backdrop-blur-sm transition-transform duration-300 sm:inline-flex [@media(pointer:fine)]:group-hover/mockup:[transform:translateZ(20px)_translateY(-2px)]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
+              <span>PIPELINE · 04 STAGES</span>
+            </div>
+          </>
+        )}
+
+        {variant === "product-builds" && (
+          <>
+            <svg
+              viewBox="0 0 480 280"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="h-full w-full"
+            >
+              <rect width="480" height="280" fill="#0B0F19" />
+              <circle cx="240" cy="136" r="120" fill="url(#pb-glow-v2)" />
+
+              {/* Editorial Dark Browser Shell */}
+              <rect x="26" y="20" width="428" height="240" fill="#0E1525" stroke="#1E293B" />
+              <line x1="26" y1="48" x2="454" y2="48" stroke="#1E293B" />
+              <circle cx="44" cy="34" r="3" fill="#3B82F6" />
+              <circle cx="56" cy="34" r="3" fill="#334155" />
+              <circle cx="68" cy="34" r="3" fill="#334155" />
+              <rect x="92" y="27" width="186" height="14" fill="#0B0F19" stroke="#1E293B" />
+              <text x="102" y="37" fill="#B8B2A6" fontSize="7.5" fontFamily="monospace">
+                founder-platform.app // live
+              </text>
+              <text x="378" y="37" fill="#8BB8FF" fontSize="8" fontFamily="monospace" letterSpacing="1.1">
+                SHIPPED ↗
+              </text>
+
+              {/* Modular Swiss Hero + Visual Grid */}
+              <g data-anim-row>
+                <rect x="44" y="64" width="232" height="92" fill="#0B0F19" stroke="#3B82F6" strokeOpacity="0.55" />
+                <text x="58" y="84" fill="#8BB8FF" fontSize="7.5" fontFamily="monospace" letterSpacing="1.6">
+                  01 / POSITIONING
+                </text>
+                <line x1="58" y1="102" x2="214" y2="102" stroke="#F3DEC4" strokeWidth="3.2" />
+                <line x1="58" y1="118" x2="246" y2="118" stroke="#8BB8FF" strokeWidth="2" />
+                <line x1="58" y1="132" x2="184" y2="132" stroke="#475569" strokeWidth="1.5" />
+              </g>
+
+              <g data-anim-row>
+                <rect x="290" y="64" width="146" height="178" fill="#0B0F19" stroke="#1E293B" />
+                <circle cx="363" cy="122" r="32" fill="#111827" stroke="#3B82F6" strokeOpacity="0.7" />
+                <circle cx="363" cy="122" r="18" stroke="#8BB8FF" strokeOpacity="0.45" strokeDasharray="3 3" />
+                <line x1="312" y1="176" x2="414" y2="176" stroke="#334155" strokeWidth="1.5" />
+                <rect x="312" y="192" width="102" height="18" fill="#3B82F6" fillOpacity="0.2" stroke="#3B82F6" />
+                <text x="330" y="204" fill="#EDE3D2" fontSize="8" fontFamily="monospace" letterSpacing="1.2">
+                  LAUNCH CTA
+                </text>
+              </g>
+
+              <g data-anim-row>
+                <rect x="44" y="170" width="110" height="72" fill="#0B0F19" stroke="#1E293B" />
+                <text x="56" y="192" fill="#8BB8FF" fontSize="8.5" fontFamily="monospace">01 SCOPE</text>
+                <rect data-anim-bar x="56" y="208" width="74" height="6" fill="#3B82F6" fillOpacity="0.85" />
+                <rect x="56" y="220" width="54" height="4" fill="#1E293B" />
+
+                <rect x="166" y="170" width="110" height="72" fill="#0B0F19" stroke="#1E293B" />
+                <text x="178" y="192" fill="#EDE3D2" fontSize="8.5" fontFamily="monospace">02 LAUNCH</text>
+                <rect data-anim-bar x="178" y="208" width="84" height="6" fill="#8BB8FF" fillOpacity="0.85" />
+                <rect x="178" y="220" width="64" height="4" fill="#1E293B" />
+              </g>
+
+              <defs>
+                <radialGradient id="pb-glow-v2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 136) rotate(90) scale(120)">
+                  <stop stopColor="#3B82F6" stopOpacity="0.22" />
+                  <stop offset="1" stopColor="#0B0F19" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+            </svg>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 bottom-3 hidden items-center gap-2 border border-[#3B82F6]/45 bg-[#0B0F19]/92 px-2.5 py-1 text-[9px] font-mono font-bold tracking-[0.14em] text-[#EDE3D2] uppercase shadow-[0_10px_24px_-8px_rgba(0,0,0,0.9)] backdrop-blur-sm transition-transform duration-300 sm:inline-flex [@media(pointer:fine)]:group-hover/mockup:[transform:translateZ(20px)_translateY(-2px)]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
+              <span>WEB · CONVERSION</span>
+            </div>
+          </>
+        )}
+
+        {variant === "records" && (
+          <>
+            <svg
+              viewBox="0 0 480 280"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="h-full w-full"
+            >
+              <rect width="480" height="280" fill="#0B0F19" />
+              <rect x="16" y="16" width="448" height="248" fill="#0E1525" stroke="#1E293B" />
+              <line x1="16" y1="44" x2="464" y2="44" stroke="#1E293B" />
+              <circle cx="32" cy="30" r="3" fill="#3B82F6" />
+              <circle cx="44" cy="30" r="3" fill="#1E293B" />
+              <circle cx="56" cy="30" r="3" fill="#1E293B" />
+              <text x="72" y="33" fill="#B8B2A6" fontSize="8.5" fontFamily="monospace" letterSpacing="1.4">
+                MARC21 // OPAC DIGITAL ARCHIVE
+              </text>
+              <text x="382" y="33" fill="#8BB8FF" fontSize="8" fontFamily="monospace" letterSpacing="1.1">
+                VERIFIED
+              </text>
+
+              <circle cx="240" cy="148" r="110" fill="url(#rc-glow-v2)" />
+
+              {/* Animated Archival Governance Strata */}
+              <g data-anim-row>
+                <rect x="38" y="62" width="404" height="38" fill="#0B0F19" stroke="#3B82F6" strokeOpacity="0.8" />
+                <circle cx="56" cy="81" r="3.5" fill="#8BB8FF" />
+                <text x="72" y="84" fill="#F3DEC4" fontSize="9.5" fontFamily="monospace" letterSpacing="1.5">
+                  01 · MARC / OPAC METADATA LAYER
+                </text>
+                <text x="388" y="84" fill="#8BB8FF" fontSize="8" fontFamily="monospace">ISO</text>
+              </g>
+
+              <g data-anim-row>
+                <rect x="52" y="110" width="376" height="38" fill="#0B0F19" stroke="#3B82F6" strokeOpacity="0.45" />
+                <circle cx="70" cy="129" r="3.5" fill="#3B82F6" />
+                <text x="86" y="132" fill="#EDE3D2" fontSize="9.5" fontFamily="monospace" letterSpacing="1.5">
+                  02 · DIGITAL ARCHIVE GOVERNANCE
+                </text>
+              </g>
+
+              <g data-anim-row>
+                <rect x="66" y="158" width="348" height="38" fill="#0B0F19" stroke="#1E293B" />
+                <circle cx="84" cy="177" r="3.5" fill="#64748B" />
+                <text x="100" y="180" fill="#B8B2A6" fontSize="9.5" fontFamily="monospace" letterSpacing="1.5">
+                  03 · AUDIT-READY CLIENT BRIEFS
+                </text>
+              </g>
+
+              <g data-anim-row>
+                <rect x="80" y="206" width="320" height="34" fill="#0B0F19" stroke="#1E293B" />
+                <text x="100" y="227" fill="#8E887E" fontSize="8.5" fontFamily="monospace" letterSpacing="1.5">
+                  BANSDOC · UNIVERSITY OF DHAKA
+                </text>
+              </g>
+
+              <defs>
+                <radialGradient id="rc-glow-v2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 148) rotate(90) scale(110)">
+                  <stop stopColor="#3B82F6" stopOpacity="0.24" />
+                  <stop offset="1" stopColor="#0E1525" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+            </svg>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 bottom-3 hidden items-center gap-2 border border-[#3B82F6]/45 bg-[#0B0F19]/92 px-2.5 py-1 text-[9px] font-mono font-bold tracking-[0.14em] text-[#EDE3D2] uppercase shadow-[0_10px_24px_-8px_rgba(0,0,0,0.9)] backdrop-blur-sm transition-transform duration-300 sm:inline-flex [@media(pointer:fine)]:group-hover/mockup:[transform:translateZ(20px)_translateY(-2px)]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
+              <span>RECORDS · AUDIT-READY</span>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
   );
 }

@@ -1,21 +1,103 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { SectionFolio } from "@/components/layout/SectionFolio";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { handleSpotlightMove } from "@/lib/spotlight";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
+import { gsap } from "@/lib/gsap";
+
+const VELOCITY_NODES = [
+  {
+    step: "01",
+    shortLabel: "01 QUALIFY",
+    metric: "Pipeline Velocity",
+    tag: "Lead Qualified",
+    x: 120,
+    y: 154,
+    quadX: 0,
+  },
+  {
+    step: "02",
+    shortLabel: "02 NEGOTIATE",
+    metric: "Conversion Clarity",
+    tag: "Deal Closed",
+    x: 360,
+    y: 112,
+    quadX: 240,
+  },
+  {
+    step: "03",
+    shortLabel: "03 DELIVER",
+    metric: "On-Time Delivery",
+    tag: "Delivery Synced",
+    x: 600,
+    y: 72,
+    quadX: 480,
+  },
+  {
+    step: "04",
+    shortLabel: "04 EXPAND",
+    metric: "Account Retention",
+    tag: "Net Expansion",
+    x: 840,
+    y: 30,
+    quadX: 720,
+  },
+] as const;
 
 export function GrowthEngineSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const beaconRef = useRef<HTMLDivElement | null>(null);
+  const quadClipRectRef = useRef<SVGRectElement | null>(null);
+  const dropLineRef = useRef<SVGLineElement | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const { scrollTo } = useSmoothScroll();
 
   useSectionReveal(sectionRef);
 
   const { stages, metrics, subtitle } = portfolioData.lifecycle;
+  const activeNode = VELOCITY_NODES[activeIndex] ?? VELOCITY_NODES[0];
+
+  // Glide the Electric Cobalt beacon node & quadrant wash along the curve via GSAP
+  useEffect(() => {
+    const node = VELOCITY_NODES[activeIndex] ?? VELOCITY_NODES[0];
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const duration = prefersReducedMotion ? 0 : 0.62;
+
+    if (beaconRef.current) {
+      gsap.to(beaconRef.current, {
+        left: `${(node.x / 960) * 100}%`,
+        top: `${(node.y / 200) * 100}%`,
+        duration,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    }
+
+    if (dropLineRef.current) {
+      gsap.to(dropLineRef.current, {
+        attr: { x1: node.x, x2: node.x, y1: node.y },
+        duration,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    }
+
+    if (quadClipRectRef.current) {
+      gsap.to(quadClipRectRef.current, {
+        attr: { x: node.quadX },
+        duration,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    }
+  }, [activeIndex]);
 
   return (
     <section
@@ -106,10 +188,203 @@ export function GrowthEngineSection() {
           </div>
         </div>
 
+        {/* Interactive Account Velocity & Retention Curve (Linked to Stages 01–04) */}
+        <div
+          data-reveal-item
+          className="mt-10 overflow-hidden border border-[#1E293B] bg-[#0E1525] sm:mt-12"
+        >
+          {/* Telemetry Top Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] bg-[#0B0F19]/85 px-4 py-2.5 sm:px-6">
+            <div className="flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.95)]"
+              />
+              <span className="font-mono text-[9.5px] font-bold tracking-[0.18em] text-[#B8B2A6] uppercase sm:text-[10px]">
+                Account Velocity Curve
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 text-[10px] font-semibold tracking-[0.14em] uppercase">
+              <span className="font-mono text-[#8BB8FF]">
+                {activeNode.step} · {activeNode.metric}
+              </span>
+              <span
+                aria-hidden="true"
+                className="hidden text-[#334155] sm:inline"
+              >
+                /
+              </span>
+              <span className="hidden border border-[#3B82F6]/35 bg-[#3B82F6]/10 px-2 py-0.5 font-mono text-[9px] font-bold text-[#EDE3D2] sm:inline-block">
+                {activeNode.tag}
+              </span>
+            </div>
+          </div>
+
+          {/* Compact Swiss-Grid Interactive SVG Stage */}
+          <div className="relative h-[168px] w-full sm:h-[192px]">
+            <svg
+              viewBox="0 0 960 200"
+              preserveAspectRatio="none"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              className="h-full w-full"
+            >
+              <defs>
+                <linearGradient
+                  id="vel-base-fill"
+                  x1="0"
+                  y1="16"
+                  x2="0"
+                  y2="184"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="#0E1525" stopOpacity="0.0" />
+                </linearGradient>
+                <linearGradient
+                  id="vel-quad-fill"
+                  x1="0"
+                  y1="16"
+                  x2="0"
+                  y2="184"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.34" />
+                  <stop offset="72%" stopColor="#3B82F6" stopOpacity="0.08" />
+                  <stop offset="100%" stopColor="#0E1525" stopOpacity="0.0" />
+                </linearGradient>
+                <clipPath id="vel-active-quad">
+                  <rect
+                    ref={quadClipRectRef}
+                    x={VELOCITY_NODES[0].quadX}
+                    y="0"
+                    width="240"
+                    height="200"
+                  />
+                </clipPath>
+              </defs>
+
+              {/* Horizontal Hairline Axis Ticks */}
+              <line x1="0" y1="46" x2="960" y2="46" stroke="#1E293B" strokeDasharray="3 6" />
+              <line x1="0" y1="92" x2="960" y2="92" stroke="#1E293B" strokeDasharray="3 6" />
+              <line x1="0" y1="138" x2="960" y2="138" stroke="#1E293B" strokeDasharray="3 6" />
+              <line x1="0" y1="184" x2="960" y2="184" stroke="#1E293B" />
+
+              {/* 4 Vertical Quadrant Hairline Dividers */}
+              <line x1="240" y1="0" x2="240" y2="184" stroke="#1E293B" />
+              <line x1="480" y1="0" x2="480" y2="184" stroke="#1E293B" />
+              <line x1="720" y1="0" x2="720" y2="184" stroke="#1E293B" />
+
+              {/* Base Area Fill Under Trajectory */}
+              <path
+                d="M 0 172 C 120 166, 180 144, 240 132 C 340 112, 410 104, 480 92 C 580 76, 650 62, 720 48 C 810 30, 880 24, 960 18 L 960 184 L 0 184 Z"
+                fill="url(#vel-base-fill)"
+              />
+
+              {/* Active Quadrant Illuminated Cobalt Wash */}
+              <path
+                d="M 0 172 C 120 166, 180 144, 240 132 C 340 112, 410 104, 480 92 C 580 76, 650 62, 720 48 C 810 30, 880 24, 960 18 L 960 184 L 0 184 Z"
+                fill="url(#vel-quad-fill)"
+                clipPath="url(#vel-active-quad)"
+              />
+
+              {/* Smooth Upward Commercial Bezier Curve */}
+              <path
+                d="M 0 172 C 120 166, 180 144, 240 132 C 340 112, 410 104, 480 92 C 580 76, 650 62, 720 48 C 810 30, 880 24, 960 18"
+                stroke="#3B82F6"
+                strokeWidth="2.2"
+                vectorEffect="non-scaling-stroke"
+              />
+
+              {/* Vertical Drop Hairline from Active Beacon */}
+              <line
+                ref={dropLineRef}
+                x1={VELOCITY_NODES[0].x}
+                y1={VELOCITY_NODES[0].y}
+                x2={VELOCITY_NODES[0].x}
+                y2="184"
+                stroke="#8BB8FF"
+                strokeOpacity="0.55"
+                strokeDasharray="3 4"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+
+            {/* Static Stage Anchor Dots (Always 1:1 Perfect Circles) */}
+            {VELOCITY_NODES.map((node, idx) => (
+              <span
+                key={`dot-${node.step}`}
+                aria-hidden="true"
+                className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-[#0B0F19] transition-colors duration-300 ${
+                  idx === activeIndex
+                    ? "h-2.5 w-2.5 border-[#8BB8FF]"
+                    : "h-2 w-2 border-[#334155]"
+                }`}
+                style={{
+                  left: `${(node.x / 960) * 100}%`,
+                  top: `${(node.y / 200) * 100}%`,
+                }}
+              />
+            ))}
+
+            {/* GSAP Gliding Electric Cobalt Beacon Node (Always 1:1 Perfect Circle) */}
+            <div
+              ref={beaconRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute z-10 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#3B82F6]/22 shadow-[0_0_20px_rgba(59,130,246,0.75)] will-change-transform"
+              style={{
+                left: `${(VELOCITY_NODES[0].x / 960) * 100}%`,
+                top: `${(VELOCITY_NODES[0].y / 200) * 100}%`,
+              }}
+            >
+              <span className="h-3 w-3 rounded-full border-2 border-[#EDE3D2] bg-[#3B82F6]" />
+            </div>
+
+            {/* Interactive 4-Column Accessible Overlay Hit Targets */}
+            <div className="absolute inset-0 grid grid-cols-4">
+              {VELOCITY_NODES.map((node, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={node.step}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    aria-pressed={isActive}
+                    aria-label={`Select stage ${node.step}: ${node.metric}`}
+                    className="group relative flex h-full w-full cursor-pointer flex-col justify-between p-2.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#3B82F6] sm:p-4"
+                  >
+                    <span
+                      className={`font-mono text-[8.5px] font-bold tracking-[0.14em] uppercase transition-colors sm:text-[9.5px] ${
+                        isActive
+                          ? "text-[#EDE3D2]"
+                          : "text-[#64748B] group-hover:text-[#B8B2A6]"
+                      }`}
+                    >
+                      {node.shortLabel}
+                    </span>
+                    <span
+                      className={`hidden font-mono text-[9px] tracking-[0.12em] uppercase transition-opacity sm:block ${
+                        isActive
+                          ? "text-[#8BB8FF] opacity-100"
+                          : "text-[#64748B] opacity-0 group-hover:opacity-75"
+                      }`}
+                    >
+                      {node.tag}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
         {/* Architectural 4-Column Process Pillars (01–04) */}
         <div
           data-growth-grid
-          className="mt-12 grid grid-cols-1 gap-px border border-[#1E293B] bg-[#1E293B] md:grid-cols-2 xl:grid-cols-4"
+          className="mt-6 grid grid-cols-1 gap-px border border-[#1E293B] bg-[#1E293B] md:grid-cols-2 xl:grid-cols-4"
         >
           {stages.map((stage, idx) => {
             const isActive = idx === activeIndex;
