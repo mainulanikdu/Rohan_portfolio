@@ -1,26 +1,16 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { Award, GraduationCap, Users } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { SectionFolio } from "@/components/layout/SectionFolio";
 import { handleSpotlightMove } from "@/lib/spotlight";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
-import {
-  OriginReliefSlab,
-  type OriginCity,
-} from "@/components/ui/OriginReliefSlab";
-
-function getEducationCity(idx: number): OriginCity {
-  if (idx === 3) return "jhalakathi";
-  if (idx === 2) return "barisal";
-  return "dhaka";
-}
+import { ExecutiveSplitFlapBoard } from "@/components/ui/ExecutiveSplitFlapBoard";
 
 export function AboutChronologySection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const spineRef = useRef<HTMLDivElement | null>(null);
-  const [activeCity, setActiveCity] = useState<OriginCity>("dhaka");
 
   useSectionReveal(sectionRef);
 
@@ -143,20 +133,12 @@ export function AboutChronologySection() {
               <ol className="flex flex-col gap-5">
                 {portfolioData.education.map((edu, idx) => {
                   const indexLabel = String(idx + 1).padStart(2, "0");
-                  const eduCity = getEducationCity(idx);
-                  const isCityActive = activeCity === eduCity;
                   return (
                     <li
                       key={edu.id}
                       data-reveal-item
                       onPointerMove={handleSpotlightMove}
-                      onMouseEnter={() => setActiveCity(eduCity)}
-                      onClick={() => setActiveCity(eduCity)}
-                      className={`editorial-card spotlight-surface group relative cursor-pointer p-5 transition-colors duration-300 sm:p-6 ${
-                        isCityActive
-                          ? "!border-[#3B82F6]/55 bg-[#111A2E]/85"
-                          : ""
-                      }`}
+                      className="editorial-card spotlight-surface group relative p-5 sm:p-6"
                     >
                       {/* Radial Milestone Node */}
                       <span
@@ -209,11 +191,8 @@ export function AboutChronologySection() {
               </ol>
             </div>
 
-            {/* 3D Topographic Obsidian Relief Slab — Origin to Capital */}
-            <OriginReliefSlab
-              activeCity={activeCity}
-              onSelectCity={setActiveCity}
-            />
+            {/* Swiss 3D Split-Flap Mechanical Executive Board */}
+            <ExecutiveSplitFlapBoard />
           </div>
 
           {/* RIGHT COLUMN (7 cols): Editorial Bio, Mindset Quote & University of Dhaka Leadership */}
