@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { SectionFolio } from "@/components/layout/SectionFolio";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { useSound } from "@/components/providers/SoundProvider";
 import { handleSpotlightMove } from "@/lib/spotlight";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { gsap } from "@/lib/gsap";
@@ -69,6 +70,12 @@ export function GrowthEngineSection() {
   const dropLineRef = useRef<SVGLineElement | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const { scrollTo } = useSmoothScroll();
+  const { playTick } = useSound();
+
+  const handleSelectStage = (idx: number) => {
+    playTick();
+    setActiveIndex(idx);
+  };
 
   useSectionReveal(sectionRef);
 
@@ -508,7 +515,7 @@ export function GrowthEngineSection() {
                   <button
                     key={node.step}
                     type="button"
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => handleSelectStage(idx)}
                     onMouseEnter={() => setActiveIndex(idx)}
                     aria-pressed={isActive}
                     aria-label={`Select stage ${node.step}: ${node.metric}`}
@@ -543,7 +550,7 @@ export function GrowthEngineSection() {
                 data-reveal-item data-reveal-delay="2"
                 onPointerMove={handleSpotlightMove}
                 onMouseEnter={() => setActiveIndex(idx)}
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => handleSelectStage(idx)}
                 className={`spotlight-surface group relative flex cursor-pointer flex-col justify-between overflow-hidden p-6 transition-colors duration-300 sm:p-7 ${
                   isActive
                     ? "bg-[#111827]"
@@ -643,7 +650,7 @@ export function GrowthEngineSection() {
                 <React.Fragment key={stage.step}>
                   <button
                     type="button"
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => handleSelectStage(idx)}
                     className={`inline-flex items-center gap-1.5 text-[10.5px] font-semibold tracking-[0.16em] uppercase transition-colors ${
                       isActive
                         ? "text-[#60A5FA]"

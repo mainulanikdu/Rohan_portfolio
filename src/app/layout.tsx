@@ -5,6 +5,7 @@ import {
   Instrument_Serif,
 } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { SoundProvider } from "@/components/providers/SoundProvider";
 import { portfolioData } from "@/data/portfolio";
 import "./globals.css";
 
@@ -116,7 +117,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <div aria-hidden="true" className="editorial-film-grain" />
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <SoundProvider>
+          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        </SoundProvider>
       </body>
     </html>
   );

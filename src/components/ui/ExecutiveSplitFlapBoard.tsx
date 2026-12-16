@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { RotateCw } from "lucide-react";
+import { useSound } from "@/components/providers/SoundProvider";
 import { gsap } from "@/lib/gsap";
 
 const BOARD_COLS = 17;
@@ -151,12 +152,15 @@ export function ExecutiveSplitFlapBoard() {
     };
   }, []);
 
+  const { playFlapCascade } = useSound();
+
   const handleCycle = useCallback(() => {
+    playFlapCascade();
     setPresetIndex((prev) => (prev + 1) % PRESETS.length);
     window.requestAnimationFrame(() => {
       runCascadeFlip(false);
     });
-  }, [runCascadeFlip]);
+  }, [playFlapCascade, runCascadeFlip]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter" || e.key === " ") {

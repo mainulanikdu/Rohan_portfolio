@@ -21,6 +21,7 @@ import { SectionFolio } from "@/components/layout/SectionFolio";
 import { PracticeDiagram } from "@/components/visuals/PracticeDiagrams";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { useSound } from "@/components/providers/SoundProvider";
 import { handleSpotlightMove } from "@/lib/spotlight";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { gsap } from "@/lib/gsap";
@@ -88,10 +89,14 @@ export function PracticeSection() {
     };
   }, []);
 
+  const { lockScroll, unlockScroll } = useSmoothScroll();
+  const { playTick } = useSound();
+
   // Butter-smooth 3D Calendar Page-Flip (Zero GSAP/React state clash)
   const goToCard = useCallback(
-    (nextIdx: number) => {
+    (nextIdx: number, userTriggered = true) => {
       if (nextIdx === activeIndex) return;
+      if (userTriggered) playTick();
 
       const prevIdx = activeIndex;
       setLeavingIndex(prevIdx);
@@ -104,34 +109,41 @@ export function PracticeSection() {
         setLeavingIndex(null);
       }, FLIP_DURATION_MS);
     },
-    [activeIndex]
+    [activeIndex, playTick]
   );
 
   const handlePrev = useCallback(() => {
     const prevIdx = activeIndex === 0 ? projects.length - 1 : activeIndex - 1;
-    goToCard(prevIdx);
+    goToCard(prevIdx, true);
   }, [activeIndex, projects.length, goToCard]);
 
   const handleNext = useCallback(() => {
     const nextIdx = activeIndex === projects.length - 1 ? 0 : activeIndex + 1;
-    goToCard(nextIdx);
+    goToCard(nextIdx, true);
   }, [activeIndex, projects.length, goToCard]);
+
+  const openProjectModal = useCallback(
+    (project: PracticeShowcase) => {
+      playTick();
+      setSelectedProject(project);
+    },
+    [playTick]
+  );
 
   const autoFlipActive =
     isInView && !isPaused && !selectedProject && !prefersReducedMotion;
 
-  // Reliable Auto-Flip every 5s (paused automatically on reduced motion)
+  // Reliable Auto-Flip every 5s (silent & paused automatically on reduced motion)
   useEffect(() => {
     if (!autoFlipActive) return;
 
     const timer = window.setTimeout(() => {
-      handleNext();
+      const nextIdx = activeIndex === projects.length - 1 ? 0 : activeIndex + 1;
+      goToCard(nextIdx, false);
     }, AUTO_FLIP_MS);
 
     return () => window.clearTimeout(timer);
-  }, [activeIndex, autoFlipActive, handleNext]);
-
-  const { lockScroll, unlockScroll } = useSmoothScroll();
+  }, [activeIndex, autoFlipActive, goToCard, projects.length]);
 
   // Modal Escape key, body & Lenis scroll lock, and crisp GSAP entrance
   useEffect(() => {
@@ -419,7 +431,7 @@ export function PracticeSection() {
                         return;
                       }
                       if (isFront) {
-                        setSelectedProject(project);
+                        openProjectModal(project);
                       } else {
                         goToCard(idx);
                       }
@@ -521,7 +533,7 @@ export function PracticeSection() {
                               onClick={(e) => {
                                 e.stopPropagation();
                                 goToCard(idx);
-                                setSelectedProject(project);
+                                openProjectModal(project);
                               }}
                               className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 border border-[#3B82F6]/60 bg-[#3B82F6]/15 px-4 py-2 text-[10.5px] font-bold tracking-[0.16em] whitespace-nowrap text-[#EDE3D2] uppercase transition-all duration-200 hover:border-[#60A5FA] hover:bg-[#3B82F6] hover:text-white sm:w-auto"
                             >

@@ -3,10 +3,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { RotateCw, Sparkles } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { useSound } from "@/components/providers/SoundProvider";
 import { gsap } from "@/lib/gsap";
 import { generateQrSvgData } from "@/lib/qr";
 
 export function ExecutiveKeycard() {
+  const { playCardFlip } = useSound();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const floatRef = useRef<HTMLDivElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
@@ -183,6 +185,7 @@ export function ExecutiveKeycard() {
   }, []);
 
   const handleToggleFlip = () => {
+    playCardFlip();
     const flipEl = flipRef.current;
     const nextFlipped = !isFlipped;
     setIsFlipped(nextFlipped);

@@ -2,9 +2,18 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, Check, Copy, Download, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { useSound } from "@/components/providers/SoundProvider";
 import { gsap, registerGsapPlugins, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const DESKTOP_QUICK_LINKS = [
@@ -14,6 +23,7 @@ const DESKTOP_QUICK_LINKS = [
 
 export function Navbar() {
   const { scrollTo, lockScroll, unlockScroll } = useSmoothScroll();
+  const { enabled: soundEnabled, toggleSound, playDrawerToggle } = useSound();
   const [activeId, setActiveId] = useState<string>("overview");
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [drawerMounted, setDrawerMounted] = useState<boolean>(false);
@@ -51,11 +61,13 @@ export function Navbar() {
   );
 
   const openMenu = () => {
+    playDrawerToggle();
     setDrawerMounted(true);
     setMenuOpen(true);
   };
 
   const closeMenu = () => {
+    playDrawerToggle();
     setMenuOpen(false);
     if (
       typeof window !== "undefined" &&
@@ -365,11 +377,37 @@ export function Navbar() {
 
           <button
             type="button"
+            id="desktop-sfx-toggle"
+            onClick={toggleSound}
+            aria-pressed={soundEnabled}
+            aria-label="Toggle tactile sound effects"
+            className={`inline-flex min-h-[40px] h-10 shrink-0 items-center gap-2 border px-3 text-[10px] font-bold tracking-[0.18em] uppercase transition-all duration-200 ${
+              soundEnabled
+                ? "border-[#8BB8FF]/60 bg-[#3B82F6]/15 text-[#8BB8FF]"
+                : "border-[#1E293B] bg-[#111827] text-[#B8B2A6] hover:border-[#3B82F6]/50 hover:text-[#EDE3D2]"
+            }`}
+          >
+            {soundEnabled ? (
+              <Volume2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            )}
+            <span>SFX</span>
+            {soundEnabled && (
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.95)]"
+              />
+            )}
+          </button>
+
+          <button
+            type="button"
             id="desktop-menu-toggle"
             onClick={toggleMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
-            className="inline-flex h-9 shrink-0 items-center gap-2 border border-[#1E293B] bg-[#111827] px-3.5 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60"
+            className="inline-flex h-10 shrink-0 items-center gap-2 border border-[#1E293B] bg-[#111827] px-3.5 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60"
           >
             <span>Menu</span>
             <span aria-hidden="true" className="flex h-3 w-4 flex-col justify-between">
@@ -379,32 +417,59 @@ export function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Menu Trigger */}
-        <button
-          id="mobile-menu-toggle"
-          type="button"
-          onClick={toggleMenu}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav-drawer"
-          className="inline-flex h-10 items-center gap-2.5 justify-self-end border border-[#1E293B] bg-[#111827] px-3.5 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60 lg:hidden"
-        >
-          <span>{menuOpen ? "Close" : "Menu"}</span>
-          <span
-            aria-hidden="true"
-            className="relative flex h-3 w-4 flex-col justify-between"
+        {/* Mobile Right Controls: Compact Icon-Only SFX Toggle + Menu Trigger */}
+        <div className="flex items-center gap-2 justify-self-end lg:hidden">
+          <button
+            id="mobile-sfx-toggle"
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={soundEnabled}
+            aria-label="Toggle tactile sound effects"
+            className={`relative inline-flex h-10 w-10 shrink-0 items-center justify-center border transition-all duration-200 ${
+              soundEnabled
+                ? "border-[#8BB8FF]/60 bg-[#3B82F6]/15 text-[#8BB8FF]"
+                : "border-[#1E293B] bg-[#111827] text-[#B8B2A6]"
+            }`}
           >
+            {soundEnabled ? (
+              <Volume2 className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <VolumeX className="h-4 w-4" aria-hidden="true" />
+            )}
+            {soundEnabled && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[#3B82F6] shadow-[0_0_6px_rgba(59,130,246,0.95)]"
+              />
+            )}
+          </button>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            onClick={toggleMenu}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="inline-flex h-10 items-center gap-2.5 border border-[#1E293B] bg-[#111827] px-3.5 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60"
+          >
+            <span>{menuOpen ? "Close" : "Menu"}</span>
             <span
-              className={`h-[1.5px] w-full bg-[#F8FAFC] transition-transform duration-200 ${
-                menuOpen ? "translate-y-[5.25px] rotate-45" : ""
-              }`}
-            />
-            <span
-              className={`h-[1.5px] w-full bg-[#F8FAFC] transition-transform duration-200 ${
-                menuOpen ? "-translate-y-[5.25px] -rotate-45" : ""
-              }`}
-            />
-          </span>
-        </button>
+              aria-hidden="true"
+              className="relative flex h-3 w-4 flex-col justify-between"
+            >
+              <span
+                className={`h-[1.5px] w-full bg-[#F8FAFC] transition-transform duration-200 ${
+                  menuOpen ? "translate-y-[5.25px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`h-[1.5px] w-full bg-[#F8FAFC] transition-transform duration-200 ${
+                  menuOpen ? "-translate-y-[5.25px] -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
       {drawerMounted &&

@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { SectionFolio } from "@/components/layout/SectionFolio";
 import { handleSpotlightMove } from "@/lib/spotlight";
+import { useSound } from "@/components/providers/SoundProvider";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { gsap } from "@/lib/gsap";
 
@@ -12,6 +13,7 @@ export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const detailPanelRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const { playTick } = useSound();
 
   const roles = portfolioData.experience.roles;
   const activeRole = roles[activeIndex];
@@ -43,11 +45,18 @@ export function ExperienceSection() {
     return () => ctx.revert();
   }, [activeIndex]);
 
+  const handleSelectRole = (idx: number) => {
+    playTick();
+    setActiveIndex(idx);
+  };
+
   const handlePrev = () => {
+    playTick();
     setActiveIndex((prev) => (prev === 0 ? roles.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
+    playTick();
     setActiveIndex((prev) => (prev === roles.length - 1 ? 0 : prev + 1));
   };
 
@@ -249,7 +258,7 @@ export function ExperienceSection() {
                     type="button"
                     aria-selected={isActive}
                     onPointerMove={handleSpotlightMove}
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => handleSelectRole(idx)}
                     className={`spotlight-surface group relative flex flex-1 flex-col justify-between overflow-hidden p-3.5 text-left transition-all duration-300 sm:p-5 lg:p-7 ${
                       isActive
                         ? "bg-[#0B0F19]/95"
@@ -344,7 +353,7 @@ export function ExperienceSection() {
                     key={role.id}
                     type="button"
                     aria-label={`View chapter ${role.index}: ${role.company}`}
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => handleSelectRole(idx)}
                     className={`h-1.5 transition-all duration-300 ${
                       idx === activeIndex
                         ? "w-6 bg-[#3B82F6] shadow-[0_0_10px_rgba(59,130,246,0.85)] sm:w-10"
