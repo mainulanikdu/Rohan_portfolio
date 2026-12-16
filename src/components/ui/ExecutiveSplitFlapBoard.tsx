@@ -178,7 +178,7 @@ export function ExecutiveSplitFlapBoard() {
       aria-label={`Executive split-flap board showing preset ${currentPreset.code} of 0${PRESETS.length}. Activate to cycle executive status.`}
       onClick={handleCycle}
       onKeyDown={handleKeyDown}
-      className="group relative mt-6 w-full cursor-pointer overflow-hidden border border-[#1E293B] bg-[#0E1525] shadow-[inset_0_1px_0_rgba(237,227,210,0.08),0_20px_48px_-24px_rgba(2,6,23,0.9)] transition-colors duration-300 select-none hover:border-[#3B82F6]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F19]"
+      className="group relative mx-auto mt-6 w-full max-w-[540px] cursor-pointer overflow-hidden border border-[#1E293B] bg-[#0E1525] shadow-[inset_0_1px_0_rgba(237,227,210,0.08),0_20px_48px_-24px_rgba(2,6,23,0.9)] transition-colors duration-300 select-none hover:border-[#3B82F6]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F19] lg:mx-0 lg:max-w-none"
     >
       {/* Cursor-Reactive Chassis Specular Sheen (pointer: fine desktop) */}
       <div

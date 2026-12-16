@@ -19,7 +19,7 @@ const VELOCITY_NODES = [
     x: 120,
     y: 152,
     quadX: 0,
-    pillLeftPct: 18,
+    pillLeftPct: 22,
   },
   {
     step: "02",
@@ -29,7 +29,7 @@ const VELOCITY_NODES = [
     x: 360,
     y: 110,
     quadX: 240,
-    pillLeftPct: 37.5,
+    pillLeftPct: 39,
   },
   {
     step: "03",
@@ -39,7 +39,7 @@ const VELOCITY_NODES = [
     x: 600,
     y: 70,
     quadX: 480,
-    pillLeftPct: 62.5,
+    pillLeftPct: 61,
   },
   {
     step: "04",
@@ -49,7 +49,7 @@ const VELOCITY_NODES = [
     x: 840,
     y: 30,
     quadX: 720,
-    pillLeftPct: 82,
+    pillLeftPct: 78,
   },
 ] as const;
 

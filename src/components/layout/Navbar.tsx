@@ -300,18 +300,18 @@ export function Navbar() {
       id="site-header"
       className="sticky top-0 z-50 w-full border-b border-[#1E293B] bg-[#0B0F19]/88 backdrop-blur-md"
     >
-      <div className="mx-auto grid h-[64px] max-w-[1480px] grid-cols-[1fr_auto] items-center gap-4 px-5 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:px-12">
+      <div className="mx-auto grid h-[64px] max-w-[1480px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3.5 sm:gap-4 sm:px-8 lg:grid-cols-[1fr_auto_1fr] lg:px-12">
         {/* Left: Monogram + Name */}
         <a
           href="#overview"
           onClick={(e) => handleNavClick(e, "#overview")}
-          className="group flex shrink-0 items-center gap-3 justify-self-start whitespace-nowrap focus-visible:outline-none"
+          className="group flex min-w-0 items-center gap-2 justify-self-start whitespace-nowrap focus-visible:outline-none sm:gap-3"
           aria-label="Mainul Islam Anik — Back to top"
         >
           <span className="font-display flex h-9 w-9 shrink-0 items-center justify-center border border-[#1E293B] bg-[#111827] text-[17px] font-black tracking-tight text-[#F8FAFC] transition-colors duration-200 group-hover:border-[#3B82F6] group-hover:bg-[#3B82F6] group-hover:text-white">
             {portfolioData.identity.monogram}
           </span>
-          <span className="text-[11px] font-bold tracking-[0.2em] text-[#F8FAFC] uppercase sm:text-[12px]">
+          <span className="truncate text-[10px] font-bold tracking-[0.13em] text-[#F8FAFC] uppercase sm:text-[12px] sm:tracking-[0.2em]">
             {portfolioData.identity.brandName}
           </span>
         </a>
@@ -450,7 +450,7 @@ export function Navbar() {
             onClick={toggleMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
-            className="inline-flex h-10 items-center gap-2.5 border border-[#1E293B] bg-[#111827] px-3.5 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60"
+            className="inline-flex h-10 items-center gap-2 border border-[#1E293B] bg-[#111827] px-2.5 text-[10.5px] font-semibold tracking-[0.16em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60 sm:gap-2.5 sm:px-3.5 sm:tracking-[0.18em]"
           >
             <span>{menuOpen ? "Close" : "Menu"}</span>
             <span

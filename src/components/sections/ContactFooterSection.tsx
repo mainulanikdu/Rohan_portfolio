@@ -178,7 +178,7 @@ export function ContactFooterSection() {
             </div>
 
             {/* Interactive 3D Executive Keycard */}
-            <div className="lg:py-6">
+            <div className="flex justify-center lg:justify-start lg:py-6">
               <ExecutiveKeycard />
             </div>
 

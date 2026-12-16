@@ -368,7 +368,7 @@ export function HeroSection() {
 
         {/* z-[10]: Full-Scale Commanding Studio Portrait Cutout */}
         <div
-          className="bottom-[46px] sm:bottom-[42px] lg:bottom-[34px]"
+          className="bottom-[52px] sm:bottom-[44px] lg:bottom-[34px]"
           style={{
             position: "absolute",
             left: "50%",
@@ -394,7 +394,7 @@ export function HeroSection() {
                     loading="eager"
                     decoding="async"
                     onLoad={() => setImageReady(true)}
-                    className="block h-[84svh] max-h-[900px] min-h-[550px] w-auto max-w-none object-contain object-bottom brightness-[0.98] contrast-[1.06] saturate-[0.92] sm:h-[88svh] lg:h-[96svh] lg:max-h-[960px] lg:min-h-[680px] lg:drop-shadow-[0_18px_36px_rgba(3,7,18,0.72)]"
+                    className="block h-[90svh] max-h-[900px] min-h-[540px] w-auto max-w-none object-contain object-bottom brightness-[0.98] contrast-[1.06] saturate-[0.92] sm:h-[90svh] lg:h-[96svh] lg:max-h-[960px] lg:min-h-[680px] lg:drop-shadow-[0_18px_36px_rgba(3,7,18,0.72)]"
                   />
                 </div>
               </div>
