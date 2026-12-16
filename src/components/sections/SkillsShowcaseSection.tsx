@@ -9,6 +9,16 @@ import {
 } from "@/data/portfolio";
 import { SectionFolio } from "@/components/layout/SectionFolio";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
+import {
+  PillarArtifact3D,
+  type PillarArtifactVariant,
+} from "@/components/ui/PillarArtifacts3D";
+
+const PILLAR_ARTIFACTS: readonly PillarArtifactVariant[] = [
+  "vault",
+  "funnel",
+  "orrery",
+];
 
 const CATEGORIES: { id: SpatialSkillCategory; code: string; label: string }[] =
   [
@@ -633,43 +643,50 @@ export function SkillsShowcaseSection() {
           </div>
         </div>
 
-        {/* 3 Flagship Commercial Pillars Summary Bar */}
+        {/* 3 Flagship Commercial Pillars Summary Bar with 3D Architectural Artifacts */}
         <div
           data-reveal-item
           className="mt-6 grid grid-cols-1 gap-px border border-[#1E293B] bg-[#1E293B] lg:grid-cols-3"
         >
-          {portfolioData.competencies.flagshipPillars.map((pillar) => (
+          {portfolioData.competencies.flagshipPillars.map((pillar, idx) => (
             <div
               key={pillar.index}
-              className="flex flex-col justify-between bg-[#111827]/75 p-6 transition-colors hover:bg-[#111827]"
+              className="flex flex-col justify-between bg-[#0E1525] transition-colors hover:bg-[#111A2E]"
             >
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="folio-label text-[#60A5FA]">
-                    {pillar.label}
-                  </span>
-                  <span className="font-display text-2xl leading-none font-black text-[#3B82F6]">
-                    {pillar.index}
-                  </span>
+              {/* Bespoke 3D Architectural Sculpture Stage */}
+              <PillarArtifact3D
+                variant={PILLAR_ARTIFACTS[idx] ?? "vault"}
+              />
+
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="folio-label text-[#8BB8FF]">
+                      {pillar.label}
+                    </span>
+                    <span className="font-display text-2xl leading-none font-black text-[#3B82F6]">
+                      {pillar.index}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display mt-3 text-2xl leading-tight font-extrabold tracking-[0.01em] text-[#EDE3D2]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2.5 text-[13.5px] leading-[1.68] text-[#B8B2A6]">
+                    {pillar.description}
+                  </p>
                 </div>
 
-                <h3 className="font-display mt-3 text-2xl leading-tight font-extrabold tracking-[0.01em] text-[#F3DEC4]">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2.5 text-[13.5px] leading-[1.68] text-[#94A3B8]">
-                  {pillar.description}
-                </p>
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-2 border-t border-[#1E293B] pt-4">
-                {pillar.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="border border-[#1E293B] bg-[#0B0F19] px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-[#CBD5E1] uppercase"
-                  >
-                    {tag}
-                  </span>
-                ))}
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-[#1E293B] pt-4">
+                  {pillar.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="border border-[#1E293B] bg-[#0B0F19] px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-[#EDE3D2] uppercase"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
