@@ -15,6 +15,7 @@ import { portfolioData } from "@/data/portfolio";
 import { SectionFolio } from "@/components/layout/SectionFolio";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { ExecutiveKeycard } from "@/components/ui/ExecutiveKeycard";
 import { handleSpotlightMove } from "@/lib/spotlight";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 
@@ -176,8 +177,13 @@ export function ContactFooterSection() {
               </p>
             </div>
 
+            {/* Interactive 3D Executive Keycard */}
+            <div className="lg:py-6">
+              <ExecutiveKeycard />
+            </div>
+
             {/* Prominent PDF Resume CTA + Direct Email Launch */}
-            <div className="mt-9 flex flex-col gap-3 border-t border-[#1E293B] pt-7 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-2 flex flex-col gap-3 border-t border-[#1E293B] pt-7 sm:flex-row sm:flex-wrap sm:items-center lg:mt-4">
               <Magnetic className="flex w-full sm:inline-flex sm:w-auto">
                 <a
                   id="contact-resume-btn"
