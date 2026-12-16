@@ -268,7 +268,7 @@ export function ExecutiveKeycard() {
       <div
         ref={shadowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 bottom-0 h-[78%] rounded-[18px] opacity-65 blur-2xl will-change-transform"
+        className="pointer-events-none absolute inset-x-4 bottom-0 h-[78%] rounded-[18px] opacity-65 blur-2xl lg:will-change-transform"
         style={{
           transform: "translate3d(0, 14px, 0)",
           background:
@@ -279,13 +279,13 @@ export function ExecutiveKeycard() {
       {/* Ambient 3D Levitation Wrapper */}
       <div
         ref={floatRef}
-        className="relative aspect-[1.586/1] w-full will-change-transform"
+        className="relative aspect-[1.586/1] w-full lg:will-change-transform"
         style={{ transformStyle: "preserve-3d" }}
       >
         {/* Interactive 3D Cursor-Tilt Wrapper */}
         <div
           ref={tiltRef}
-          className="relative h-full w-full will-change-transform"
+          className="relative h-full w-full lg:will-change-transform"
           style={{ transformStyle: "preserve-3d" }}
         >
           {/* 180-deg 3D Flip Wrapper */}

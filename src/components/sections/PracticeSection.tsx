@@ -20,6 +20,7 @@ import { portfolioData, type PracticeShowcase } from "@/data/portfolio";
 import { SectionFolio } from "@/components/layout/SectionFolio";
 import { PracticeDiagram } from "@/components/visuals/PracticeDiagrams";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { handleSpotlightMove } from "@/lib/spotlight";
 import { useSectionReveal } from "@/hooks/useSectionReveal";
 import { gsap } from "@/lib/gsap";
@@ -130,12 +131,15 @@ export function PracticeSection() {
     return () => window.clearTimeout(timer);
   }, [activeIndex, autoFlipActive, handleNext]);
 
-  // Modal Escape key, body scroll lock, and crisp GSAP entrance
+  const { lockScroll, unlockScroll } = useSmoothScroll();
+
+  // Modal Escape key, body & Lenis scroll lock, and crisp GSAP entrance
   useEffect(() => {
     if (!selectedProject) return;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lockScroll();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -168,10 +172,11 @@ export function PracticeSection() {
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      unlockScroll();
       window.removeEventListener("keydown", onKeyDown);
       ctx?.revert();
     };
-  }, [selectedProject]);
+  }, [selectedProject, lockScroll, unlockScroll]);
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (e.touches.length !== 1) return;
@@ -431,6 +436,7 @@ export function PracticeSection() {
                       pointerEvents: deckStyle.pointerEvents,
                       transformOrigin: "top center",
                       backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
                       transition:
                         "transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease",
                     }}
@@ -633,7 +639,7 @@ export function PracticeSection() {
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project dossier"
-                className="inline-flex min-h-[36px] shrink-0 items-center gap-2 border border-[#1E293B] bg-[#111827] px-3 py-1.5 text-[10px] font-bold tracking-[0.18em] text-[#EDE3D2] uppercase transition-colors hover:border-[#3B82F6] hover:text-[#8BB8FF]"
+                className="inline-flex min-h-[40px] shrink-0 items-center gap-2 border border-[#1E293B] bg-[#111827] px-3.5 py-2 text-[10px] font-bold tracking-[0.18em] text-[#EDE3D2] uppercase transition-colors hover:border-[#3B82F6] hover:text-[#8BB8FF]"
               >
                 <X className="h-3.5 w-3.5" />
                 <span>Close</span>

@@ -12,10 +12,14 @@ import { gsap, registerGsapPlugins, ScrollTrigger } from "@/lib/gsap";
 
 interface SmoothScrollContextValue {
   scrollTo: (target: string | number | HTMLElement, offset?: number) => void;
+  lockScroll: () => void;
+  unlockScroll: () => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   scrollTo: () => {},
+  lockScroll: () => {},
+  unlockScroll: () => {},
 });
 
 export function useSmoothScroll() {
@@ -97,8 +101,16 @@ export function SmoothScrollProvider({
     []
   );
 
+  const lockScroll = useCallback(() => {
+    lenisRef.current?.stop();
+  }, []);
+
+  const unlockScroll = useCallback(() => {
+    lenisRef.current?.start();
+  }, []);
+
   return (
-    <SmoothScrollContext.Provider value={{ scrollTo }}>
+    <SmoothScrollContext.Provider value={{ scrollTo, lockScroll, unlockScroll }}>
       {children}
     </SmoothScrollContext.Provider>
   );

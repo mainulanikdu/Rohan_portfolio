@@ -13,7 +13,7 @@ const DESKTOP_QUICK_LINKS = [
 ] as const;
 
 export function Navbar() {
-  const { scrollTo } = useSmoothScroll();
+  const { scrollTo, lockScroll, unlockScroll } = useSmoothScroll();
   const [activeId, setActiveId] = useState<string>("overview");
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [drawerMounted, setDrawerMounted] = useState<boolean>(false);
@@ -256,10 +256,12 @@ export function Navbar() {
     if (!menuOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lockScroll();
     return () => {
       document.body.style.overflow = prev;
+      unlockScroll();
     };
-  }, [menuOpen]);
+  }, [menuOpen, lockScroll, unlockScroll]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -384,7 +386,7 @@ export function Navbar() {
           onClick={toggleMenu}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
-          className="inline-flex h-9 items-center gap-2.5 justify-self-end border border-[#1E293B] bg-[#111827] px-3.5 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60 lg:hidden"
+          className="inline-flex h-10 items-center gap-2.5 justify-self-end border border-[#1E293B] bg-[#111827] px-3.5 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60 lg:hidden"
         >
           <span>{menuOpen ? "Close" : "Menu"}</span>
           <span
@@ -425,8 +427,13 @@ export function Navbar() {
             />
             <div
               ref={panelRef}
-              className="relative flex h-full w-full flex-col overflow-y-auto bg-[#0B0F19] shadow-[-24px_0_60px_rgba(3,7,18,0.75)] will-change-transform sm:max-w-[460px] sm:border-l sm:border-[#1E293B]"
-              style={{ transformStyle: "preserve-3d" }}
+              data-lenis-prevent
+              className="ios-touch-scroll relative flex h-full w-full flex-col overflow-y-auto overscroll-contain bg-[#0B0F19] shadow-[-24px_0_60px_rgba(3,7,18,0.75)] will-change-transform sm:max-w-[460px] sm:border-l sm:border-[#1E293B]"
+              style={{
+                transformStyle: "preserve-3d",
+                backfaceVisibility: "hidden",
+                WebkitBackfaceVisibility: "hidden",
+              }}
             >
               <div className="flex h-[64px] shrink-0 items-center justify-between border-b border-[#1E293B] px-5 sm:px-8">
                 <span className="text-[10px] font-semibold tracking-[0.2em] text-[#94A3B8] uppercase">
@@ -439,7 +446,7 @@ export function Navbar() {
                   type="button"
                   id="menu-close"
                   onClick={closeMenu}
-                  className="inline-flex h-9 items-center gap-2 border border-[#1E293B] bg-[#111827] px-3 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60"
+                  className="inline-flex h-10 items-center gap-2 border border-[#1E293B] bg-[#111827] px-3 text-[10.5px] font-semibold tracking-[0.18em] text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6]/60"
                 >
                   <span>Close</span>
                   <X className="h-3.5 w-3.5 text-[#60A5FA]" aria-hidden="true" />

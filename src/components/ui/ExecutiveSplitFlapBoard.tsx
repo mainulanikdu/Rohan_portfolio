@@ -224,7 +224,7 @@ export function ExecutiveSplitFlapBoard() {
       </div>
 
       {/* Recessed Split-Flap Mechanical Bay */}
-      <div className="relative z-10 space-y-3.5 bg-[#080D18]/85 px-3 py-4 shadow-[inset_0_4px_16px_rgba(2,6,23,0.85)] sm:space-y-4 sm:px-5 sm:py-5">
+      <div className="relative z-10 space-y-3.5 bg-[#080D18]/85 px-2.5 py-4 shadow-[inset_0_4px_16px_rgba(2,6,23,0.85)] sm:space-y-4 sm:px-5 sm:py-5">
         {currentPreset.rows.map((row) => {
           const chars = padRow(row.text);
           return (
@@ -254,7 +254,11 @@ export function ExecutiveSplitFlapBoard() {
                     <span
                       key={`${row.label}-${charIdx}`}
                       data-flap-tile
-                      className="relative flex h-[25px] min-w-0 items-center justify-center overflow-hidden rounded-[2px] border border-[#1E293B]/95 bg-[#0E1525] font-mono text-[10px] leading-none font-bold shadow-[0_2px_4px_rgba(2,6,23,0.75)] will-change-transform sm:h-[30px] sm:text-[12.5px]"
+                      style={{
+                        backfaceVisibility: "hidden",
+                        WebkitBackfaceVisibility: "hidden",
+                      }}
+                      className="relative flex h-[26px] min-w-0 items-center justify-center overflow-hidden rounded-[2px] border border-[#1E293B]/95 bg-[#0E1525] font-mono text-[10.5px] leading-none font-bold shadow-[0_2px_4px_rgba(2,6,23,0.75)] sm:h-[30px] sm:text-[12.5px]"
                     >
                       {/* Top Half Metallic Shade */}
                       <span

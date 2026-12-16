@@ -60,6 +60,7 @@ html {
   color: var(--text-primary);
   color-scheme: dark;
   overflow-x: clip;
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -290,6 +291,7 @@ p {
   opacity: 1;
   filter: blur(0px);
   transform: translateY(0%);
+  will-change: auto;
 }
 
 [data-revealed="true"] [data-headline-line="1"] {
@@ -315,6 +317,7 @@ p {
   opacity: 1;
   filter: blur(0px);
   transform: translateY(0);
+  will-change: auto;
 }
 
 [data-revealed="true"] [data-reveal-delay="1"] {

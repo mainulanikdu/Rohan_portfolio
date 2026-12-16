@@ -231,7 +231,7 @@ export function PillarArtifact3D({ variant }: PillarArtifact3DProps) {
       {/* 3D Sculpture Rig */}
       <div
         ref={rigRef}
-        className="relative flex h-full w-full items-center justify-center will-change-transform"
+        className="relative flex h-full w-full items-center justify-center lg:will-change-transform"
         style={{ transformStyle: "preserve-3d" }}
       >
         {/* ========== PILLAR 1: 3D FLOATING OBSIDIAN VAULT ========== */}
@@ -256,12 +256,16 @@ export function PillarArtifact3D({ variant }: PillarArtifact3DProps) {
                   ref={(el) => {
                     vaultPlateRefs.current[i] = el;
                   }}
-                  className={`absolute inset-0 flex flex-col justify-between rounded-[7px] border p-2.5 will-change-transform ${
+                  className={`absolute inset-0 flex flex-col justify-between rounded-[7px] border p-2.5 lg:will-change-transform ${
                     isTop
                       ? "border-[rgba(139,184,255,0.55)] bg-gradient-to-br from-[#16233F]/95 via-[#0E1525]/95 to-[#0B0F19]/95 shadow-[inset_0_1px_0_rgba(237,227,210,0.28),0_12px_24px_rgba(2,6,23,0.8)]"
                       : "border-[rgba(59,130,246,0.28)] bg-[#0E1525]/88 shadow-[0_8px_18px_rgba(2,6,23,0.75)]"
                   }`}
-                  style={{ transform: `translateZ(${i * 13}px)` }}
+                  style={{
+                    transform: `translateZ(${i * 13}px)`,
+                    backfaceVisibility: "hidden",
+                    WebkitBackfaceVisibility: "hidden",
+                  }}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[7px] font-bold tracking-[0.18em] text-[#8BB8FF]">

@@ -179,6 +179,7 @@ export function SkillsShowcaseSection() {
 
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       const rect = stageEl.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       pointerRef.current.tx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
