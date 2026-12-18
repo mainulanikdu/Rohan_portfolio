@@ -457,7 +457,7 @@ export function SkillsShowcaseSection() {
                 type="button"
                 aria-selected={isSelected}
                 onClick={() => handleCategoryChange(cat.id)}
-                className={`inline-flex shrink-0 items-center gap-2 border px-3.5 py-2 text-[10.5px] font-semibold tracking-[0.15em] whitespace-nowrap uppercase transition-all duration-200 ${
+                className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 border px-3.5 py-2 text-[10.5px] font-semibold tracking-[0.15em] whitespace-nowrap uppercase transition-all duration-200 ${
                   isSelected
                     ? "border-[#3B82F6] bg-[#3B82F6]/15 text-[#F8FAFC] shadow-[0_0_16px_rgba(59,130,246,0.22)]"
                     : "border-[#1E293B] bg-[#111827] text-[#94A3B8] hover:border-[#3B82F6]/45 hover:text-[#F8FAFC]"

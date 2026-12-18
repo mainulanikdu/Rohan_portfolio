@@ -251,7 +251,7 @@ export function ContactFooterSection() {
                 onPointerMove={handleSpotlightMove}
                 className="spotlight-surface mt-6 border border-[#3B82F6]/40 bg-[#0B0F19]/90 p-4 sm:p-5"
               >
-                <div className="relative z-10 flex items-center justify-between gap-3">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.18em] text-[#8BB8FF] uppercase">
                       <span className="font-mono text-[#3B82F6]">01</span>
@@ -264,7 +264,7 @@ export function ContactFooterSection() {
 
                     <a
                       href={`mailto:${portfolioData.contact.email}`}
-                      className="mt-3 inline-flex max-w-full items-center gap-1 text-[13px] font-semibold text-[#F3DEC4] transition-colors hover:text-[#8BB8FF] sm:gap-1.5 sm:text-[16px]"
+                      className="mt-1 inline-flex min-h-[40px] max-w-full items-center gap-1 py-2 text-[11.5px] font-semibold text-[#F3DEC4] transition-colors hover:text-[#8BB8FF] sm:mt-2 sm:gap-1.5 sm:text-[16px]"
                     >
                       <span className="whitespace-nowrap">
                         {portfolioData.contact.email}
@@ -384,7 +384,7 @@ export function ContactFooterSection() {
                   "Email address"
                 )
               }
-              className="transition-colors hover:text-[#8BB8FF]"
+              className="inline-flex min-h-[40px] items-center py-2 transition-colors hover:text-[#8BB8FF]"
             >
               {copiedKey === "footer-email" ? "Email Copied ✓" : "Copy Email"}
             </button>
@@ -395,7 +395,7 @@ export function ContactFooterSection() {
               href={portfolioData.contact.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[#8BB8FF]"
+              className="inline-flex min-h-[40px] items-center py-2 transition-colors hover:text-[#8BB8FF]"
             >
               WhatsApp ↗
             </a>
@@ -405,7 +405,7 @@ export function ContactFooterSection() {
             id="footer-back-to-top"
             type="button"
             onClick={() => scrollTo(0, 0)}
-            className="group inline-flex w-fit items-center gap-2 border border-[#1E293B] bg-[#111827] px-4 py-2.5 text-[10px] font-bold tracking-[0.2em] text-[#EDE3D2] uppercase transition-colors hover:border-[#3B82F6] hover:text-[#8BB8FF]"
+            className="group inline-flex min-h-[40px] w-fit items-center gap-2 border border-[#1E293B] bg-[#111827] px-4 py-2.5 text-[10px] font-bold tracking-[0.2em] text-[#EDE3D2] uppercase transition-colors hover:border-[#3B82F6] hover:text-[#8BB8FF]"
           >
             <ArrowUp className="h-3.5 w-3.5 text-[#3B82F6] transition-transform duration-200 group-hover:-translate-y-0.5" />
             <span>Back to Top</span>

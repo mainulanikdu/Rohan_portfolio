@@ -336,30 +336,34 @@ export function ExperienceSection() {
               id="experience-prev-btn"
               type="button"
               onClick={handlePrev}
-              className="inline-flex shrink-0 items-center gap-1.5 border border-[#1E293B] bg-[#111827] px-3 py-1.5 text-[11px] font-bold tracking-[0.12em] whitespace-nowrap text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6] hover:text-[#60A5FA] sm:gap-2 sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.16em]"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 border border-[#1E293B] bg-[#111827] px-3 py-2 text-[11px] font-bold tracking-[0.12em] whitespace-nowrap text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6] hover:text-[#60A5FA] sm:gap-2 sm:px-4 sm:text-xs sm:tracking-[0.16em]"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[#3B82F6]" />
               <span>Previous</span>
             </button>
 
             {/* Segmented Electric Cobalt Progress Bar */}
-            <div className="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:gap-3">
+            <div className="flex min-w-0 flex-col items-center sm:flex-row sm:gap-3">
               <span className="font-mono text-[11px] font-bold tracking-[0.14em] whitespace-nowrap text-[#60A5FA] sm:text-xs sm:tracking-[0.16em]">
                 {activeRole.index} / {totalCount}
               </span>
-              <div className="flex items-center gap-1 sm:gap-1.5">
+              <div className="flex items-center">
                 {roles.map((role, idx) => (
                   <button
                     key={role.id}
                     type="button"
                     aria-label={`View chapter ${role.index}: ${role.company}`}
                     onClick={() => handleSelectRole(idx)}
-                    className={`h-1.5 transition-all duration-300 ${
-                      idx === activeIndex
-                        ? "w-6 bg-[#3B82F6] shadow-[0_0_10px_rgba(59,130,246,0.85)] sm:w-10"
-                        : "w-2.5 bg-[#1E293B] hover:bg-[#334155] sm:w-4"
-                    }`}
-                  />
+                    className="group flex min-h-[40px] items-center justify-center px-1 py-3"
+                  >
+                    <span
+                      className={`block h-1.5 transition-all duration-300 ${
+                        idx === activeIndex
+                          ? "w-6 bg-[#3B82F6] shadow-[0_0_10px_rgba(59,130,246,0.85)] sm:w-10"
+                          : "w-2.5 bg-[#1E293B] group-hover:bg-[#334155] sm:w-4"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </div>
@@ -368,7 +372,7 @@ export function ExperienceSection() {
               id="experience-next-btn"
               type="button"
               onClick={handleNext}
-              className="inline-flex shrink-0 items-center gap-1.5 border border-[#1E293B] bg-[#111827] px-3 py-1.5 text-[11px] font-bold tracking-[0.12em] whitespace-nowrap text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6] hover:text-[#60A5FA] sm:gap-2 sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.16em]"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 border border-[#1E293B] bg-[#111827] px-3 py-2 text-[11px] font-bold tracking-[0.12em] whitespace-nowrap text-[#F8FAFC] uppercase transition-colors hover:border-[#3B82F6] hover:text-[#60A5FA] sm:gap-2 sm:px-4 sm:text-xs sm:tracking-[0.16em]"
             >
               <span>Next</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#3B82F6]" />

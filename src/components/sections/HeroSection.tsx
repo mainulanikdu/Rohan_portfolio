@@ -177,31 +177,6 @@ export function HeroSection() {
           });
         }
 
-        const quickPortraitX = cutoutTiltRef.current
-          ? gsap.quickTo(cutoutTiltRef.current, "x", {
-              duration: 0.65,
-              ease: "power3.out",
-            })
-          : null;
-        const quickPortraitY = cutoutTiltRef.current
-          ? gsap.quickTo(cutoutTiltRef.current, "y", {
-              duration: 0.65,
-              ease: "power3.out",
-            })
-          : null;
-        const quickPortraitRotY = cutoutTiltRef.current
-          ? gsap.quickTo(cutoutTiltRef.current, "rotationY", {
-              duration: 0.75,
-              ease: "power3.out",
-            })
-          : null;
-        const quickPortraitRotX = cutoutTiltRef.current
-          ? gsap.quickTo(cutoutTiltRef.current, "rotationX", {
-              duration: 0.75,
-              ease: "power3.out",
-            })
-          : null;
-
         const quickBgX = bgCursorRef.current
           ? gsap.quickTo(bgCursorRef.current, "x", {
               duration: 0.8,
@@ -241,11 +216,6 @@ export function HeroSection() {
           const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
           const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
 
-          quickPortraitX?.(nx * 12);
-          quickPortraitY?.(ny * 7);
-          quickPortraitRotY?.(nx * 2.2);
-          quickPortraitRotX?.(-ny * 1.8);
-
           quickBgX?.(-nx * 8);
           quickBgY?.(-ny * 5);
 
@@ -255,10 +225,6 @@ export function HeroSection() {
         };
 
         const onPointerLeave = () => {
-          quickPortraitX?.(0);
-          quickPortraitY?.(0);
-          quickPortraitRotY?.(0);
-          quickPortraitRotX?.(0);
           quickBgX?.(0);
           quickBgY?.(0);
           quickAuraX?.(0);

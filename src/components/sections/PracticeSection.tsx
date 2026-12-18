@@ -341,7 +341,7 @@ export function PracticeSection() {
                   type="button"
                   aria-selected={isActive}
                   onClick={() => goToCard(idx)}
-                  className={`inline-flex shrink-0 items-center gap-2 border px-3.5 py-2 text-[10.5px] font-semibold tracking-[0.15em] whitespace-nowrap uppercase transition-all duration-200 ${
+                  className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 border px-3.5 py-2 text-[10.5px] font-semibold tracking-[0.15em] whitespace-nowrap uppercase transition-all duration-200 ${
                     isActive
                       ? "border-[#3B82F6] bg-[#3B82F6]/15 text-[#EDE3D2] shadow-[0_0_16px_rgba(59,130,246,0.22)]"
                       : "border-[#1E293B] bg-[#111827] text-[#B8B2A6] hover:border-[#3B82F6]/45 hover:text-[#EDE3D2]"
@@ -581,23 +581,27 @@ export function PracticeSection() {
                 <span>Prev</span>
               </button>
 
-              <div className="flex flex-col items-center gap-1.5 sm:flex-row sm:gap-4">
+              <div className="flex flex-col items-center sm:flex-row sm:gap-4">
                 <span className="font-mono text-[11px] font-bold tracking-[0.16em] whitespace-nowrap text-[#8BB8FF] sm:text-xs">
                   {projects[activeIndex].index} / {totalCount}
                 </span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center">
                   {projects.map((project, idx) => (
                     <button
                       key={project.id}
                       type="button"
                       aria-label={`Focus dossier ${project.index}: ${project.title}`}
                       onClick={() => goToCard(idx)}
-                      className={`h-1.5 transition-all duration-300 ${
-                        idx === activeIndex
-                          ? "w-6 bg-[#3B82F6] shadow-[0_0_10px_rgba(59,130,246,0.85)] sm:w-10"
-                          : "w-2.5 bg-[#1E293B] hover:bg-[#334155] sm:w-4"
-                      }`}
-                    />
+                      className="group flex min-h-[40px] items-center justify-center px-1 py-3"
+                    >
+                      <span
+                        className={`block h-1.5 transition-all duration-300 ${
+                          idx === activeIndex
+                            ? "w-6 bg-[#3B82F6] shadow-[0_0_10px_rgba(59,130,246,0.85)] sm:w-10"
+                            : "w-2.5 bg-[#1E293B] group-hover:bg-[#334155] sm:w-4"
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
               </div>
